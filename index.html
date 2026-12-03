@@ -1,17 +1,10 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-  <link rel="manifest" href="./manifest.webmanifest">
-<meta name="theme-color" content="#17795a">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-capable" content="yes">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#17795a"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="حساب الشباب">
-<title>حساب الشباب</title>\n<link rel="manifest" href="./manifest.webmanifest">
-<link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
-<link rel="apple-touch-icon" href="./icons/icon-192.png">
-
+<title>حساب الشباب</title>
 <style>
 :root{--bg:#f4f2ec;--card:#fff;--tx:#18211c;--mu:#6d7872;--ac:#17795a;--ac2:#2fae83;--acx:#fff;--bd:#e6e3da;--red:#c0432f;--grn:#17795a;--sh:0 6px 22px rgba(30,40,35,.07);color-scheme:light}
 :root[data-theme="dark"]{--bg:#0f1512;--card:#18211d;--tx:#eef3f0;--mu:#93a19a;--ac:#34b88a;--ac2:#1f8f69;--acx:#06120d;--bd:#26322c;--red:#f08f7e;--grn:#5fd6a8;--sh:0 6px 22px rgba(0,0,0,.35);color-scheme:dark}
@@ -106,6 +99,7 @@ nav button.on{color:var(--ac);font-weight:800}
 <div class="card"><h2>⚙️ إعدادات</h2>
 <div id="meBox" style="margin-bottom:10px"></div>
 <div class="row"><button class="g" id="chgMe">👤 تغيير الهوية</button><button class="g" id="ownBtn">🔐 وضع المالك</button></div>
+<button class="g" id="invBtn" style="width:100%;margin-top:10px">📨 دعوة شب للمجموعة</button>
 <button class="g" id="myPin" style="width:100%;margin-top:10px">🔑 تغيير رمزي الشخصي</button>
 <label class="l">العملة (للمالك)</label><input id="cur" maxlength="10">
 <details id="dz" style="margin-top:14px;display:none"><summary style="cursor:pointer;color:var(--mu)">منطقة الخطر (للمالك)</summary><button class="g" id="bk" style="width:100%;margin-top:8px">⬇️ نسخة احتياطية (للمالك)</button>
@@ -115,13 +109,15 @@ nav button.on{color:var(--ac);font-weight:800}
 <button class="g" id="reset" style="width:100%;margin-top:8px;color:var(--red)">تصفير كل المصاريف</button></details>
 <details style="margin-top:10px"><summary style="cursor:pointer;color:var(--mu)">نسيت رمز المالك؟</summary><p class="note">لأن البيانات مشفّرة، لا يستعيد الرمز إلا صاحب حساب Firebase:<br>1) ادخل console.firebase.google.com ← Realtime Database ← Data.<br>2) افتح <b>rooms</b> ← <b dir="ltr" id="rmn"></b> ← اضغط ✕ بجانب <b dir="ltr">own</b> لحذفه.<br>3) ارجع هنا واضغط "وضع المالك" واختر رمزاً جديداً فوراً.</p></details>
 <button class="g" id="outBtn" style="width:100%;margin-top:14px">🚪 تسجيل الخروج</button>
-<details style="margin-top:10px"><summary style="cursor:pointer;color:var(--mu)">خيارات متقدمة</summary><button class="g" id="lockBtn" style="width:100%;margin-top:8px">🔒 نسيان رمز الدخول المشترك على هذا الجهاز</button></details>
+<details style="margin-top:10px"><summary style="cursor:pointer;color:var(--mu)">خيارات متقدمة</summary><button class="g" id="swGrp" style="width:100%;margin-top:8px">🔀 تبديل أو إنشاء مجموعة</button>
+<button class="g" id="lockBtn" style="width:100%;margin-top:8px">🔒 نسيان رمز الدخول المشترك على هذا الجهاز</button></details>
 <p class="note">البيانات مشفّرة برمز الدخول، ولا يقرأها أحد بدونه. كل شب يدخل برمزه الشخصي، ولا أحد يسجّل دفعة بدل غيره.</p></div>
 </section>
 </main>
 <nav><div id="nv"><button data-t="add" class="on"><span>➕</span>مصروف</button><button data-t="set"><span>⚖️</span>الحساب</button><button data-t="log"><span>📋</span>السجل</button><button data-t="ppl"><span>👥</span>الشباب</button></div></nav>
 <div id="toast"></div>
-<div class="ov" id="lock" style="display:flex;z-index:100;background:var(--bg)"><div><h2>🔐 حساب الشباب</h2><p class="note" id="lmsg" style="margin:0 0 10px">أدخل <b>رمز الدخول المشترك</b> للمجموعة (يعطيه لك المالك مرة واحدة فقط على كل جهاز). رمزك الشخصي يُطلب بعد ذلك.</p><input id="lc" type="password" autocomplete="new-password" autocapitalize="off" autocorrect="off" placeholder="رمز الدخول" autocomplete="off"><div id="lsetup" style="display:none"><input id="lc2" type="password" autocomplete="new-password" autocapitalize="off" autocorrect="off" placeholder="كرّر رمز الدخول" style="margin-top:8px"><input id="lo" type="password" autocomplete="new-password" autocapitalize="off" autocorrect="off" placeholder="رمز المالك (لتصفير الحساب وإدارة الشباب)" style="margin-top:8px"></div><button id="lgo" style="width:100%;margin-top:12px">دخول</button><button class="g" id="lchk" style="width:100%;margin-top:8px">فحص الاتصال</button></div></div>
+<div class="ov" id="start" style="display:flex;z-index:120;background:var(--bg)"><div><h2>🧾 حساب الشباب</h2><p class="note" style="margin:0 0 14px">وزّعوا مصاريفكم وصفّوا الحساب بدقة. كل مجموعة مشفّرة برمز خاص بها ولا يراها غيرها.</p><button id="stNew" style="width:100%">➕ إنشاء مجموعة جديدة</button><label class="l">أو انضم لمجموعة موجودة</label><input id="sj" placeholder="الصق رابط المجموعة أو كودها" dir="ltr"><button class="g" id="stJoin" style="width:100%;margin-top:8px">🔗 الانضمام</button></div></div>
+<div class="ov" id="lock" style="display:flex;z-index:100;background:var(--bg)"><div><h2>🔐 حساب الشباب</h2><p class="note" id="lmsg" style="margin:0 0 10px">أدخل <b>رمز الدخول المشترك</b> للمجموعة (يعطيه لك المالك مرة واحدة فقط على كل جهاز). رمزك الشخصي يُطلب بعد ذلك.</p><input id="lc" type="password" autocomplete="new-password" autocapitalize="off" autocorrect="off" placeholder="رمز الدخول" autocomplete="off"><div id="lsetup" style="display:none"><input id="lc2" type="password" autocomplete="new-password" autocapitalize="off" autocorrect="off" placeholder="كرّر رمز الدخول" style="margin-top:8px"><input id="lo" type="password" autocomplete="new-password" autocapitalize="off" autocorrect="off" placeholder="رمز المالك (لتصفير الحساب وإدارة الشباب)" style="margin-top:8px"></div><button id="lgo" style="width:100%;margin-top:12px">دخول</button><button class="g" id="lback" style="width:100%;margin-top:8px">رجوع</button><button class="g" id="lchk" style="width:100%;margin-top:8px">فحص الاتصال</button></div></div>
 <div class="ov" id="who" style="z-index:80"><div id="wbox"></div></div>
 <div class="ov" id="ip" style="z-index:90"><div><p id="ipt" style="margin:0 0 10px"></p><input id="ipi" type="password" autocomplete="new-password" autocapitalize="off" autocorrect="off" spellcheck="false"><div class="row" style="margin-top:12px"><button id="ipo">موافق</button><button class="g" id="ipc">إلغاء</button></div></div></div>
 <div class="ov" id="ov"><div><p id="ovm" style="margin:0 0 14px;font-size:16px"></p><div class="row"><button id="ovy">تأكيد</button><button class="g" id="ovn">إلغاء</button></div></div></div>
@@ -143,7 +139,8 @@ function today(){var d=new Date();return d.getFullYear()+"-"+("0"+(d.getMonth()+
 function uid(){return "i"+Date.now().toString(36)+Math.random().toString(36).slice(2,6)}
 function applyTheme(){var t=S.theme||(window.matchMedia&&matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light");document.documentElement.setAttribute("data-theme",t);$("tg").textContent=t==="dark"?"☀️":"🌙"}
 /* ---- data layer (encrypted) ---- */
-var PRE={url:"https://hisab-10d98-default-rtdb.firebaseio.com",room:"sc7a563a1371e4e6b"};C=PRE;
+var FBU="https://hisab-10d98-default-rtdb.firebaseio.com",creating=false;C={url:FBU,room:""};
+function LK(k){return k+"_"+C.room}
 var K=null,OWN=null,meId="",isOwner=false,sig="",ES=null,tm=0,whoOpen=false,lmode="enter";
 var E8=new TextEncoder(),D8=new TextDecoder();
 function fail(){toast("تعذّر الحفظ. تأكد من الإنترنت.")}
@@ -175,10 +172,10 @@ function pull(){if(pend||!K)return;ft(base()+".json").then(function(r){if(!r.ok)
 function put(coll,id,obj){L[coll][id]=obj;loadL();job(enc(obj).then(function(w){return net("PUT","/"+coll+"/"+id,w)}))}
 function rm(coll,id){delete L[coll][id];loadL();job(net("DELETE","/"+coll+"/"+id))}
 function setCur(v){L.cur=v;loadL();job(enc(v).then(function(w){return net("PUT","/cur",w)}))}
-function relock(){K=null;sig="";try{localStorage.removeItem("hisab_gc")}catch(e){}lmode="enter";$("lsetup").style.display="none";$("lc").value="";lmsg("تم تغيير رمز الدخول المشترك. أدخل الرمز الجديد.");$("lock").style.display="flex"}
+function relock(){K=null;sig="";try{localStorage.removeItem(LK("hisab_gc"))}catch(e){}lmode="enter";$("lsetup").style.display="none";$("lc").value="";lmsg("تم تغيير رمز الدخول المشترك. أدخل الرمز الجديد.");$("lock").style.display="flex"}
 async function writeAll(pp,tt,cu,ow){var k;for(k in pp)await net("PUT","/people/"+k,await enc(pp[k]));for(k in tt)await net("PUT","/tx/"+k,await enc(tt[k]));await net("PUT","/cur",await enc(cu));if(ow)await net("PUT","/own",await enc(ow));await net("PUT","/chk",await enc("ok"))}
 async function rekey(v){var cn=norm(v).toLowerCase(),oldK=K,pp=L.people,tt=L.tx,cu=L.cur,ow=OWN;pend++;
-  try{K=await mkKey(cn);await writeAll(pp,tt,cu,ow);GC=cn;try{localStorage.setItem("hisab_gc",cn)}catch(e){}toast("✔ تم تغيير رمز الدخول المشترك. أعطِ الرمز الجديد للشباب.")}
+  try{K=await mkKey(cn);await writeAll(pp,tt,cu,ow);GC=cn;try{localStorage.setItem(LK("hisab_gc"),cn)}catch(e){}toast("✔ تم تغيير رمز الدخول المشترك. أعطِ الرمز الجديد للشباب.")}
   catch(e){K=oldK;try{await writeAll(pp,tt,cu,ow)}catch(x){}toast("فشل التغيير، بقي الرمز القديم. أعد المحاولة.")}
   pend--;sig="";pull()}
 function me(){return P.filter(function(p){return p.id===meId})[0]}
@@ -187,13 +184,13 @@ function loadL(){
   S.people=P.map(function(p){return p.name});
   S.exp=Object.keys(L.tx).map(function(k){return Object.assign({id:k},L.tx[k])}).sort(function(x,y){return (x.ts||0)-(y.ts||0)});
   S.cur=L.cur||"ل.س";
-  if(meId&&sig&&!me()){meId="";try{localStorage.removeItem("hisab_me")}catch(e){}}
+  if(meId&&sig&&!me()){meId="";try{localStorage.removeItem(LK("hisab_me"))}catch(e){}}
   render();if(K&&sig&&!meId&&!whoOpen)showWho();
 }
 /* ---- identity & dialogs ---- */
 function inp(t,cb){$("ipi").type="password";$("ipt").textContent=t;$("ipi").value="";$("ip").style.display="flex";$("ipi").focus();$("ipo").onclick=function(){var v=$("ipi").value;$("ip").style.display="none";cb(v)};$("ipc").onclick=function(){$("ip").style.display="none"}}
 $("ipi").onkeydown=function(e){if(e.key==="Enter")$("ipo").click()};
-function setMe(id){meId=id;try{localStorage.setItem("hisab_me",id)}catch(e){}$("who").style.display="none";whoOpen=false;render()}
+function setMe(id){meId=id;try{localStorage.setItem(LK("hisab_me"),id)}catch(e){}$("who").style.display="none";whoOpen=false;render()}
 function showWho(){whoOpen=true;var h='<h2>👤 من أنت؟</h2>';
   if(P.length)h+='<p class="note" style="margin:0 0 8px">اضغط على اسمك وأدخل رمزك الشخصي (أول مرة: تختار رمزك).</p><div class="chips">'+P.map(function(p){return '<span class="chip" data-w="'+esc(p.id)+'">'+esc(p.name)+(p.pin?'':' 🆕')+'</span>'}).join("")+'</div>';
   else h+='<p class="note">لا توجد أسماء بعد. '+(isOwner?'أضف اسمك:':'اطلب من المالك أن يضيف اسمك.')+'</p>';
@@ -215,27 +212,28 @@ $("myPin").onclick=function(){var m=me();if(!m){showWho();return}if(!m.pin){newP
 $("chgGc").onclick=function(){if(!isOwner)return;inp("رمز الدخول المشترك الجديد (4 أحرف أو أكثر)",function(v1){if(norm(v1).length<4){toast("الرمز قصير");return}inp("أعد كتابته للتأكيد",function(v2){if(norm(v1).toLowerCase()!==norm(v2).toLowerCase()){toast("الرمزان غير متطابقين");return}ask("سيُطلب الرمز الجديد من كل الشباب عند فتح التطبيق. متابعة؟",function(){rekey(v1)})})})};
 $("chgOw").onclick=function(){if(!isOwner)return;askNewOwner("رمز المالك الجديد (4 أحرف أو أكثر)",function(){toast("✔ تم تغيير رمز المالك")})};
 function mkOwn(v){var sl=Math.random().toString(36).slice(2);return hp(norm(v),sl).then(function(h){OWN={s:sl,h:h};job(enc(OWN).then(function(w){return net("PUT","/own",w)}))})}
-function ownOn(){isOwner=true;try{localStorage.setItem("hisab_isowner","1")}catch(e){}render()}
+function ownOn(){isOwner=true;try{localStorage.setItem(LK("hisab_isowner"),"1")}catch(e){}render()}
 function askNewOwner(t,done){inp(t,function(v1){if(norm(v1).length<4){toast("الرمز قصير");return}inp("أعد كتابته للتأكيد",function(v2){if(norm(v1)!==norm(v2)){toast("الرمزان غير متطابقين");return}mkOwn(v1).then(done)})})}
 $("ownBtn").onclick=function(){
-  if(isOwner){isOwner=false;try{localStorage.removeItem("hisab_isowner")}catch(e){}toast("تم الخروج من وضع المالك");render();return}
+  if(isOwner){isOwner=false;try{localStorage.removeItem(LK("hisab_isowner"))}catch(e){}toast("تم الخروج من وضع المالك");render();return}
   if(!sig){toast("انتظر لحظة ثم أعد المحاولة");return}
   if(!OWN){askNewOwner("لا يوجد رمز مالك. اختر رمز مالك جديداً (4 أحرف أو أكثر)",function(){ownOn();toast("✔ تم تعيين رمز المالك")});return}
   inp("رمز المالك",function(v){vpin(v,OWN.s,OWN.h).then(function(ok){if(ok){ownOn();toast("✔ وضع المالك مفعّل")}else toast("رمز المالك غير صحيح. إذا نسيته: الإعدادات ← نسيت رمز المالك؟")})})};
-$("outBtn").onclick=function(){meId="";isOwner=false;try{localStorage.removeItem("hisab_me");localStorage.removeItem("hisab_isowner")}catch(e){}render();showWho()};
-$("lockBtn").onclick=function(){ask("سيُطلب رمز الدخول المشترك عند فتح التطبيق على هذا الجهاز مرة ثانية. متابعة؟",function(){try{localStorage.removeItem("hisab_gc");localStorage.removeItem("hisab_me");localStorage.removeItem("hisab_isowner")}catch(e){}location.reload()})};
+$("outBtn").onclick=function(){meId="";isOwner=false;try{localStorage.removeItem(LK("hisab_me"));localStorage.removeItem(LK("hisab_isowner"))}catch(e){}render();showWho()};
+$("lockBtn").onclick=function(){ask("سيُطلب رمز الدخول المشترك عند فتح التطبيق على هذا الجهاز مرة ثانية. متابعة؟",function(){try{localStorage.removeItem(LK("hisab_gc"));localStorage.removeItem(LK("hisab_me"));localStorage.removeItem(LK("hisab_isowner"))}catch(e){}location.reload()})};
 /* ---- unlock ---- */
 function eye(el){var w=document.createElement("div");w.className="pw";w.style.marginTop=el.style.marginTop;el.style.marginTop="0";el.parentNode.insertBefore(w,el);w.appendChild(el);var b=document.createElement("span");b.className="eye";b.textContent="👁";b.onclick=function(){el.type=el.type==="password"?"text":"password";b.style.opacity=el.type==="text"?"1":".7"};w.appendChild(b)}
 ["lc","lc2","lo","ipi"].forEach(function(i){eye($(i))});
 function lmsg(m){$("lmsg").textContent=m}
 async function tryOpen(code){var r0=await ft(base()+"/chk.json");if(!r0.ok)throw{st:r0.status};var w=await r0.json();if(w===null)return "new";var cs=cands(code);for(var i=0;i<cs.length;i++){try{K=await mkKey(cs[i]);if(await dec(w)==="ok"){GC=cs[i];return "ok"}}catch(e){}}K=null;return "bad"}
-function finish(c){try{localStorage.setItem("hisab_gc",c)}catch(e){}$("lock").style.display="none";$("mode").style.display="block";pull();clearInterval(IV);IV=setInterval(pull,15000);try{if(ES)ES.close();ES=new EventSource(base()+".json");ES.addEventListener("put",kick);ES.addEventListener("patch",kick)}catch(e){}if(!VL){VL=1;document.addEventListener("visibilitychange",function(){if(!document.hidden)pull()})}}
+function finish(c){try{localStorage.setItem(LK("hisab_gc"),c)}catch(e){}$("lock").style.display="none";$("mode").style.display="block";pull();clearInterval(IV);IV=setInterval(pull,15000);try{if(ES)ES.close();ES=new EventSource(base()+".json");ES.addEventListener("put",kick);ES.addEventListener("patch",kick)}catch(e){}if(!VL){VL=1;document.addEventListener("visibilitychange",function(){if(!document.hidden)pull()})}}
 $("lgo").onclick=async function(){
   var c=$("lc").value;if(c.length<4){lmsg("الرمز 4 أحرف على الأقل");return}
   $("lgo").disabled=true;
   try{
     if(lmode==="enter"){var r=await tryOpen(c);
       if(r==="bad")lmsg("الرمز غير صحيح. هذا هو رمز الدخول المشترك للمجموعة وليس رمزك الشخصي.");
+      else if(r==="new"&&!creating){lmsg("لا توجد مجموعة بهذا الكود. تأكد من الرابط أو الكود، أو ارجع وأنشئ مجموعة جديدة.")}
       else if(r==="new"){lmode="setup";$("lsetup").style.display="block";lmsg("أول تشغيل: كرّر الرمز واختر رمز المالك ثم اضغط دخول")}
       else finish(GC)}
     else{
@@ -244,16 +242,27 @@ $("lgo").onclick=async function(){
       else if($("lo").value.length<4)lmsg("رمز المالك 4 أحرف على الأقل");
       else{K=await mkKey(cn);var sl=Math.random().toString(36).slice(2),h=await hp(norm($("lo").value),sl);
         await net("PUT","/chk",await enc("ok"));await net("PUT","/own",await enc({s:sl,h:h}));OWN={s:sl,h:h};
-        isOwner=true;try{localStorage.setItem("hisab_isowner","1")}catch(e){}finish(cn)}}
+        isOwner=true;try{localStorage.setItem(LK("hisab_isowner"),"1")}catch(e){}finish(cn)}}
   }catch(e){lmsg(errText(e))}
   $("lgo").disabled=false};
 $("lchk").onclick=function(){lmsg("جاري الفحص...");var t=Date.now();ft(C.url.replace(/\/+$/,"")+"/.json?shallow=true",{},0).then(function(r){lmsg("✅ الاتصال سليم (HTTP "+r.status+" خلال "+(Date.now()-t)+" ms)")},function(e){lmsg("❌ "+errText(e)+" | الإنترنت: "+(navigator.onLine?"متصل":"غير متصل"))})};
 $("lc").onkeydown=function(e){if(e.key==="Enter")$("lgo").click()};
-function init(){$("rmn").textContent=C.room;
-  if(!(window.crypto&&crypto.subtle)){lmsg("هذا المتصفح لا يدعم التشفير. افتح الملف من Chrome.");$("lgo").disabled=true;return}
-  try{meId=localStorage.getItem("hisab_me")||"";isOwner=localStorage.getItem("hisab_isowner")==="1"}catch(e){}
-  var gc="";try{gc=localStorage.getItem("hisab_gc")||""}catch(e){}
-  if(gc)tryOpen(gc).then(function(r){if(r==="ok")finish(GC);else try{localStorage.removeItem("hisab_gc")}catch(e){}}).catch(function(){});
+function setRoom(id,mk){C.room=id;creating=!!mk;try{localStorage.setItem("hisab_room",id)}catch(e){}
+  $("start").style.display="none";$("rmn").textContent=id;sig="";K=null;L={people:{},tx:{},cur:"ل.س"};
+  try{meId=localStorage.getItem(LK("hisab_me"))||"";isOwner=localStorage.getItem(LK("hisab_isowner"))==="1"}catch(e){}
+  if(mk)lmsg("مجموعة جديدة 🎉 اكتب رمز الدخول المشترك الذي تريده ثم اضغط دخول.");
+  var gc="";try{gc=localStorage.getItem(LK("hisab_gc"))||""}catch(e){}
+  if(gc)tryOpen(gc).then(function(r){if(r==="ok")finish(GC);else try{localStorage.removeItem(LK("hisab_gc"))}catch(e){}}).catch(function(){})}
+function leaveRoom(){try{localStorage.removeItem("hisab_room")}catch(e){}location.href=location.href.split("#")[0];location.reload()}
+function roomFrom(t){var m=String(t).match(/g=([A-Za-z0-9_-]+)/)||String(t).trim().match(/^([A-Za-z0-9_-]{6,})$/);return m?m[1]:""}
+$("stNew").onclick=function(){var a=new Uint8Array(7);crypto.getRandomValues(a);setRoom("g"+Array.prototype.map.call(a,function(x){return("0"+x.toString(16)).slice(-2)}).join(""),true)};
+$("stJoin").onclick=function(){var id=roomFrom($("sj").value);if(!id){toast("الصق رابط المجموعة أو كودها");return}setRoom(id,false)};
+$("lback").onclick=leaveRoom;$("swGrp").onclick=function(){ask("الخروج من هذه المجموعة على هذا الجهاز؟ يمكنك العودة إليها بالرابط أو الكود.",leaveRoom)};
+$("invBtn").onclick=function(){var l=/^https?:/.test(location.href)?location.href.split("#")[0]+"#g="+C.room:"";var t="📨 انضم لحساب مجموعتنا\\n"+(l?"الرابط: "+l+"\\n":"")+"كود المجموعة: "+C.room+"\\nثم اطلب رمز الدخول المشترك من المالك.";if(navigator.share)navigator.share({text:t}).catch(function(){});else prompt("انسخ الدعوة:",t)};
+function init(){
+  if(!(window.crypto&&crypto.subtle)){$("start").style.display="none";lmsg("هذا المتصفح لا يدعم التشفير. افتح الرابط من Chrome.");$("lgo").disabled=true;return}
+  var id="";try{id=roomFrom(location.hash)||localStorage.getItem("hisab_room")||""}catch(e){}
+  if(id)setRoom(id,false)
 }
 /* ---- logic ---- */
 function calc(){
@@ -353,15 +362,6 @@ $("copy").onclick=function(){
 };
 $("dt").value=today();
 render();init();
-</script>
-<script>
-if ("serviceWorker" in navigator && location.protocol === "https:") {
-  window.addEventListener("load", function () {
-    navigator.serviceWorker.register("./sw.js").catch(function (err) {
-      console.warn("Service worker registration failed:", err);
-    });
-  });
-}
 </script>
 </body>
 </html>
