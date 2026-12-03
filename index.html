@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#17795a"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="حساب الشباب">
+<link rel="manifest" href="manifest.json"><link rel="icon" href="icon.svg" type="image/svg+xml"><meta name="theme-color" content="#17795a"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="حساب الشباب">
 <title>حساب الشباب</title>
 <style>
 :root{--bg:#f4f2ec;--card:#fff;--tx:#18211c;--mu:#6d7872;--ac:#17795a;--ac2:#2fae83;--acx:#fff;--bd:#e6e3da;--red:#c0432f;--grn:#17795a;--sh:0 6px 22px rgba(30,40,35,.07);color-scheme:light}
@@ -55,12 +55,29 @@ nav button.on{color:var(--ac);font-weight:800}
 #toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom,0px) + 84px);background:#222;color:#fff;padding:11px 18px;border-radius:14px;z-index:60;display:none;max-width:90%;text-align:center;font-size:15px;box-shadow:0 6px 20px rgba(0,0,0,.3)}
 .ov{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:70;display:none;align-items:center;justify-content:center;padding:20px}
 .ov>div{background:var(--card);color:var(--tx);border-radius:18px;padding:18px;max-width:420px;width:100%}
-.pw{position:relative}.pw input{padding-left:46px}.eye{position:absolute;left:14px;top:50%;transform:translateY(-50%);cursor:pointer;font-size:18px;user-select:none;opacity:.7}
+.ov{overflow-y:auto;align-items:flex-start!important}.ov>div{margin:auto}
+.lockov{background:linear-gradient(160deg,#0c4f3a,#17795a 48%,#34b88a)!important;padding:68px 20px 24px!important}
+.lcard{position:relative;background:var(--card);color:var(--tx);border-radius:26px!important;padding:56px 22px 22px!important;margin:auto!important;width:100%;max-width:410px!important;box-shadow:0 24px 60px rgba(0,0,0,.35)}
+.lbadge{position:absolute;top:-40px;left:50%;transform:translateX(-50%);width:80px;height:80px;border-radius:50%;background:linear-gradient(135deg,#17795a,#34b88a);border:6px solid var(--card);display:flex;align-items:center;justify-content:center;font-size:34px;box-shadow:0 10px 24px rgba(23,121,90,.4)}
+.ltitle{text-align:center;margin:0 0 12px;font-size:22px;font-weight:800}
+.lmsg{background:rgba(23,121,90,.1);color:var(--ac);border-radius:14px;padding:11px 13px;font-size:14px;line-height:1.8;margin:0 0 4px;text-align:center}
+.lmsg.err{background:rgba(192,67,47,.12);color:var(--red);font-weight:700}
+.fld{margin-top:16px}.fl{display:block;font-size:13px;font-weight:800;color:var(--mu);margin-bottom:7px}.fh{display:block;font-size:12px;color:var(--mu);margin-top:7px;line-height:1.6}
+.fld>input{width:100%;padding:14px;font-size:17px;border:2px solid var(--bd);border-radius:14px}
+.pw{display:flex;align-items:center;gap:4px;border:2px solid var(--bd);border-radius:14px;background:var(--bg);padding:0 6px}
+.pw:focus-within{border-color:var(--ac);box-shadow:0 0 0 4px rgba(23,121,90,.18)}
+.pw input{flex:1;min-width:0;border:0!important;background:transparent!important;padding:14px 8px;font-size:18px;letter-spacing:1px;outline:0;box-shadow:none}
+.eye{flex:0 0 44px;width:44px;height:44px;padding:0;font-size:20px;background:transparent!important;color:var(--mu)!important;border-radius:12px}
+.eye.on{color:var(--ac)!important}
+.big{width:100%;margin-top:20px;padding:15px;font-size:18px;border-radius:14px}
+.lrow{display:flex;gap:10px;margin-top:12px}.lrow button{flex:1;padding:11px;font-size:14px}
+.sep{display:flex;align-items:center;gap:10px;color:var(--mu);font-size:13px;margin:18px 0 2px}.sep:before,.sep:after{content:"";flex:1;height:1px;background:var(--bd)}
+.ipt{text-align:center;font-weight:800;font-size:17px;margin:0 0 4px;line-height:1.7}
 .ov textarea{width:100%;height:110px;margin:8px 0;padding:10px;border-radius:10px;border:1.5px solid var(--bd);background:var(--bg);color:var(--tx);font:inherit}
 </style>
 </head>
 <body>
-<header class="hero"><div class="hero-in"><div><h1>🧾 حساب الشباب</h1><p>كل قرش مسجّل، وكل واحد بيعرف حسابه</p></div><button class="tg" id="tg" title="الوضع الليلي">🌙</button></div></header>
+<header class="hero"><div class="hero-in"><div><h1>🧾 <span id="gname">حساب الشباب</span></h1><p>كل قرش مسجّل، وكل واحد بيعرف حسابه</p></div><button class="tg" id="tg" title="الوضع الليلي">🌙</button></div></header>
 <main>
 <div id="mode" class="note" style="text-align:center;margin:0 0 8px;color:#fff;display:none"></div>
 <div class="stats"><div class="st"><b id="sT">0</b><span>إجمالي المصاريف</span></div><div class="st"><b id="sN">0</b><span>عدد العمليات</span></div><div class="st"><b id="sA">0</b><span>متوسط الفرد</span></div></div>
@@ -73,8 +90,9 @@ nav button.on{color:var(--ac);font-weight:800}
 <label class="l">التاريخ</label><input id="dt" type="date">
 <label class="l" style="display:flex;justify-content:space-between">مين يشارك بالحساب؟ <span><a href="#" id="all" style="color:var(--ac)">الكل</a> · <a href="#" id="none" style="color:var(--ac)">لا أحد</a></span></label>
 <div class="chips" id="parts"></div>
+<div class="chips"><span class="chip" id="uneqBtn">⚖️ حصص مختلفة</span></div><div id="wts"></div>
 <label class="l">ملاحظة (اختياري)</label><input id="nt" placeholder="مثال: سهرة الخميس">
-<button id="addE" style="width:100%;margin-top:16px">حفظ المصروف</button></div>
+<button id="addE" style="width:100%;margin-top:16px">حفظ المصروف</button><button class="g" id="cancelEd" style="width:100%;margin-top:8px;display:none">إلغاء التعديل</button></div>
 </section>
 
 <section class="tab" id="t-set">
@@ -101,8 +119,10 @@ nav button.on{color:var(--ac);font-weight:800}
 <div class="row"><button class="g" id="chgMe">👤 تغيير الهوية</button><button class="g" id="ownBtn">🔐 وضع المالك</button></div>
 <button class="g" id="invBtn" style="width:100%;margin-top:10px">📨 دعوة شب للمجموعة</button>
 <button class="g" id="myPin" style="width:100%;margin-top:10px">🔑 تغيير رمزي الشخصي</button>
-<label class="l">العملة (للمالك)</label><input id="cur" maxlength="10">
-<details id="dz" style="margin-top:14px;display:none"><summary style="cursor:pointer;color:var(--mu)">منطقة الخطر (للمالك)</summary><button class="g" id="bk" style="width:100%;margin-top:8px">⬇️ نسخة احتياطية (للمالك)</button>
+<label class="l">العملة (للمالك)</label><input id="cur" maxlength="10" list="curs"><datalist id="curs"><option value="ل.س"><option value="$"><option value="€"><option value="₺"><option value="ر.س"><option value="د.إ"><option value="د.أ"><option value="ج.م"><option value="د.ع"><option value="ل.ل"><option value="ر.ق"><option value="د.ك"></datalist>
+<details id="dz" style="margin-top:14px;display:none"><summary style="cursor:pointer;color:var(--mu)">منطقة الخطر (للمالك)</summary><label class="l">اسم المجموعة</label><div class="row"><input id="gn" placeholder="مثال: شباب الغرفة"><button id="gnBtn" style="flex:0 0 auto">حفظ</button></div>
+<button class="g" id="openBtn" style="width:100%;margin-top:8px"></button>
+<button class="g" id="bk" style="width:100%;margin-top:8px">⬇️ نسخة احتياطية (للمالك)</button>
 <button class="g" id="chgGc" style="width:100%;margin-top:8px">🔐 تغيير رمز الدخول المشترك</button>
 <button class="g" id="chgOw" style="width:100%;margin-top:8px">👑 تغيير رمز المالك</button>
 <button class="g" id="imp" style="width:100%;margin-top:8px">📥 استيراد بيانات النسخة السابقة</button>
@@ -116,16 +136,28 @@ nav button.on{color:var(--ac);font-weight:800}
 </main>
 <nav><div id="nv"><button data-t="add" class="on"><span>➕</span>مصروف</button><button data-t="set"><span>⚖️</span>الحساب</button><button data-t="log"><span>📋</span>السجل</button><button data-t="ppl"><span>👥</span>الشباب</button></div></nav>
 <div id="toast"></div>
-<div class="ov" id="start" style="display:flex;z-index:120;background:var(--bg)"><div><h2>🧾 حساب الشباب</h2><p class="note" style="margin:0 0 14px">وزّعوا مصاريفكم وصفّوا الحساب بدقة. كل مجموعة مشفّرة برمز خاص بها ولا يراها غيرها.</p><button id="stNew" style="width:100%">➕ إنشاء مجموعة جديدة</button><label class="l">أو انضم لمجموعة موجودة</label><input id="sj" placeholder="الصق رابط المجموعة أو كودها" dir="ltr"><button class="g" id="stJoin" style="width:100%;margin-top:8px">🔗 الانضمام</button></div></div>
-<div class="ov" id="lock" style="display:flex;z-index:100;background:var(--bg)"><div><h2>🔐 حساب الشباب</h2><p class="note" id="lmsg" style="margin:0 0 10px">أدخل <b>رمز الدخول المشترك</b> للمجموعة (يعطيه لك المالك مرة واحدة فقط على كل جهاز). رمزك الشخصي يُطلب بعد ذلك.</p><input id="lc" type="password" autocomplete="new-password" autocapitalize="off" autocorrect="off" placeholder="رمز الدخول" autocomplete="off"><div id="lsetup" style="display:none"><input id="lc2" type="password" autocomplete="new-password" autocapitalize="off" autocorrect="off" placeholder="كرّر رمز الدخول" style="margin-top:8px"><input id="lo" type="password" autocomplete="new-password" autocapitalize="off" autocorrect="off" placeholder="رمز المالك (لتصفير الحساب وإدارة الشباب)" style="margin-top:8px"></div><button id="lgo" style="width:100%;margin-top:12px">دخول</button><button class="g" id="lback" style="width:100%;margin-top:8px">رجوع</button><button class="g" id="lchk" style="width:100%;margin-top:8px">فحص الاتصال</button></div></div>
-<div class="ov" id="who" style="z-index:80"><div id="wbox"></div></div>
-<div class="ov" id="ip" style="z-index:90"><div><p id="ipt" style="margin:0 0 10px"></p><input id="ipi" type="password" autocomplete="new-password" autocapitalize="off" autocorrect="off" spellcheck="false"><div class="row" style="margin-top:12px"><button id="ipo">موافق</button><button class="g" id="ipc">إلغاء</button></div></div></div>
+<div class="ov lockov" id="start" style="display:flex;z-index:120"><div class="lcard"><div class="lbadge">🧾</div><h2 class="ltitle">حساب الشباب</h2>
+<div class="lmsg">وزّعوا المصاريف وصفّوا الحساب بدقة. كل مجموعة مشفّرة برمز خاص بها ولا يراها غيرها.</div>
+<button id="stNew" class="big">➕ إنشاء مجموعة جديدة</button>
+<div class="sep"><span>أو</span></div>
+<div class="fld" style="margin-top:8px"><span class="fl">🔗 الانضمام لمجموعة موجودة</span><input id="sj" placeholder="الصق رابط المجموعة أو كودها" dir="ltr"></div>
+<button class="g big" id="stJoin" style="margin-top:12px;padding:13px;font-size:16px">الانضمام</button></div></div>
+<div class="ov lockov" id="lock" style="display:flex;z-index:100"><div class="lcard"><div class="lbadge">🔐</div><h2 class="ltitle">حساب الشباب</h2>
+<div class="lmsg" id="lmsg">أدخل <b>رمز الدخول المشترك</b> للمجموعة (يعطيه لك المالك مرة واحدة فقط على كل جهاز). رمزك الشخصي يُطلب بعد ذلك.</div>
+<div class="fld"><span class="fl">🔑 رمز الدخول المشترك</span><input id="lc" type="password" autocomplete="new-password" autocapitalize="off" autocorrect="off" placeholder="اكتب الرمز هنا"></div>
+<div id="lsetup" style="display:none">
+<div class="fld"><span class="fl">✅ تأكيد رمز الدخول</span><input id="lc2" type="password" autocomplete="new-password" autocapitalize="off" autocorrect="off" placeholder="أعد كتابة الرمز"></div>
+<div class="fld"><span class="fl">👑 رمز المالك</span><input id="lo" type="password" autocomplete="new-password" autocapitalize="off" autocorrect="off" placeholder="رمز خاص بك أنت فقط"><span class="fh">يُستخدم لتصفير الحساب وإدارة الشباب. احفظه جيداً.</span></div></div>
+<button id="lgo" class="big">دخول</button>
+<div class="lrow"><button class="g" id="lback">رجوع</button><button class="g" id="lchk">فحص الاتصال</button></div></div></div>
+<div class="ov lockov" id="who" style="z-index:80"><div id="wbox" class="lcard"></div></div>
+<div class="ov lockov" id="ip" style="z-index:90"><div class="lcard"><div class="lbadge">🔑</div><p id="ipt" class="ipt"></p><div class="fld" style="margin-top:12px"><input id="ipi" type="password" autocomplete="new-password" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="اكتب الرمز"></div><div class="lrow"><button id="ipo">موافق</button><button class="g" id="ipc">إلغاء</button></div></div></div></div>
 <div class="ov" id="ov"><div><p id="ovm" style="margin:0 0 14px;font-size:16px"></p><div class="row"><button id="ovy">تأكيد</button><button class="g" id="ovn">إلغاء</button></div></div></div>
 <div class="ov" id="ov2"><div><p style="margin:0">انسخ النص التالي:</p><textarea id="ovt" readonly></textarea><button id="ovc" style="width:100%">إغلاق</button></div></div>
 <script>
 var CATS=[["🛒","سمانة"],["🥜","موالح"],["🥤","مشروبات"],["🍖","أكل"],["🎉","سهرة"],["📦","أخرى"]];
 var COL=["#1f7a5a","#c0632f","#3d6fb3","#9a4fa8","#b38a1f","#c04a6b","#2f9aa0"];
-var C={},pend=0,S={people:[],exp:[],cur:"ل.س",theme:""},P=[],sel={},cat=0,TR=[],DB=null,L={people:{},tx:{},del:{},cur:"ل.س"};
+var C={},pend=0,S={people:[],exp:[],cur:"ل.س",theme:""},P=[],sel={},cat=0,TR=[],DB=null,L={people:{},tx:{},del:{},cur:"ل.س",cfg:{}};
 try{S.theme=localStorage.getItem("hisab_theme")||""}catch(e){}
 var $=function(i){return document.getElementById(i)};
 function toast(m){var t=$("toast");t.textContent=m;t.style.display="block";clearTimeout(t._h);t._h=setTimeout(function(){t.style.display="none"},3200)}
@@ -161,19 +193,32 @@ function ft(u,o,n){o=o||{};n=n===undefined?2:n;return new Promise(function(res,r
   x.onerror=function(){bad("net")};x.ontimeout=function(){bad("timeout")};x.send(o.body===undefined?null:o.body)})}
 function net(m,p,w){return ft(base()+p+".json",{method:m,body:w===undefined?undefined:JSON.stringify(w)}).then(function(r){if(!r.ok)throw{st:r.status}})}
 function errText(e){if(e&&e.st)return "القاعدة رفضت الطلب (رمز "+e.st+"). تأكد أن قواعد Firebase: read وwrite = true وأنك ضغطت Publish.";if(e&&e.name==="AbortError")return "انتهت المهلة: الاتصال بقاعدة البيانات بطيء أو محجوب. جرّب VPN أو شبكة أخرى.";if((e&&e.name==="NetErr")||e instanceof TypeError)return "لا أستطيع الوصول إلى firebaseio.com (الإنترنت ضعيف أو الموقع محجوب). جرّب VPN أو شبكة أخرى.";return "خطأ: "+((e&&e.message)||e)}
-function job(p){pend++;return p.catch(fail).then(function(){pend--;if(!pend){sig="";pull()}})}
-function kick(){clearTimeout(tm);tm=setTimeout(pull,120)}
-function pull(){if(pend||!K)return;ft(base()+".json").then(function(r){if(!r.ok)throw{st:r.status};return r.json()}).then(async function(d){if(pend)return;d=d||{};if(d.chk){try{if(await dec(d.chk)!=="ok")throw 0}catch(e){relock();return}}$("mode").textContent="🟢 متصل ومشترك مع الشباب";var g=JSON.stringify(d);if(g===sig)return;sig=g;var np={},nt={},k;
+var uneq=false,WV={},editId=null;
+var Q=[],QP=Promise.resolve(),flushing=false,OFF=false;
+function saveQ(){try{localStorage.setItem(LK("hisab_q"),JSON.stringify(Q))}catch(e){}}
+function status(){var m=$("mode");m.style.display="block";if(OFF||!navigator.onLine)m.textContent="📴 بدون إنترنت"+(Q.length?" • "+Q.length+" عملية ستُرسل تلقائياً عند عودة الاتصال":" • تعمل من الذاكرة");else if(Q.length)m.textContent="🔄 جاري المزامنة ("+Q.length+")";else m.textContent="🟢 متصل ومشترك مع الشباب"}
+function qsend(m,p,obj){QP=QP.then(function(){return m==="DELETE"?undefined:enc(obj)}).then(function(w){Q.push(m==="DELETE"?{m:m,p:p}:{m:m,p:p,w:w});saveQ();status();flush()}).catch(fail)}
+function flush(){if(flushing||!Q.length||!K||!navigator.onLine)return;flushing=true;
+  (function step(){if(!Q.length){flushing=false;OFF=false;sig="";status();pull();return}var o=Q[0];
+    net(o.m,o.p,o.w).then(function(){Q.shift();saveQ();step()},function(e){if(e&&e.st&&e.st<500&&e.st!==429){Q.shift();saveQ();toast("رُفضت عملية من الخادم");step()}else{flushing=false;OFF=true;status()}})})()}
+async function applyRaw(d,withQ){var np={},nt={},k;
   for(k in d.people||{}){try{np[k]=await dec(d.people[k])}catch(e){}}
   for(k in d.tx||{}){try{nt[k]=await dec(d.tx[k])}catch(e){}}
   try{L.cur=d.cur?await dec(d.cur):"ل.س"}catch(e){}
   try{OWN=d.own?await dec(d.own):null}catch(e){}
-  L.people=np;L.tx=nt;loadL()}).catch(function(){$("mode").textContent="⚠️ لا يوجد اتصال، سأعيد المحاولة"})}
-function put(coll,id,obj){L[coll][id]=obj;loadL();job(enc(obj).then(function(w){return net("PUT","/"+coll+"/"+id,w)}))}
-function rm(coll,id){delete L[coll][id];loadL();job(net("DELETE","/"+coll+"/"+id))}
-function setCur(v){L.cur=v;loadL();job(enc(v).then(function(w){return net("PUT","/cur",w)}))}
+  try{L.cfg=d.cfg?await dec(d.cfg):{}}catch(e){L.cfg={}}
+  L.people=np;L.tx=nt;
+  if(withQ)for(var i=0;i<Q.length;i++){var o=Q[i],a=o.p.split("/");try{
+    if(a[1]==="people"||a[1]==="tx"){if(o.m==="DELETE")delete L[a[1]][a[2]];else L[a[1]][a[2]]=await dec(o.w)}
+    else if(a[1]==="cur")L.cur=await dec(o.w);else if(a[1]==="own")OWN=await dec(o.w);else if(a[1]==="cfg")L.cfg=await dec(o.w)}catch(e){}}
+  loadL()}
+function kick(){clearTimeout(tm);tm=setTimeout(pull,120)}
+function pull(){if(pend||!K||Q.length)return;ft(base()+".json").then(function(r){if(!r.ok)throw{st:r.status};return r.json()}).then(async function(d){if(pend||Q.length)return;d=d||{};if(d.chk){try{if(await dec(d.chk)!=="ok")throw 0}catch(e){relock();return}}OFF=false;status();var g=JSON.stringify(d);if(g===sig)return;sig=g;try{localStorage.setItem(LK("hisab_snap"),g)}catch(e){}await applyRaw(d,false)}).catch(function(){OFF=true;status()})}
+function put(coll,id,obj){L[coll][id]=obj;loadL();qsend("PUT","/"+coll+"/"+id,obj)}
+function rm(coll,id){delete L[coll][id];loadL();qsend("DELETE","/"+coll+"/"+id)}
+function setCur(v){L.cur=v;loadL();qsend("PUT","/cur",v)}
 function relock(){K=null;sig="";try{localStorage.removeItem(LK("hisab_gc"))}catch(e){}lmode="enter";$("lsetup").style.display="none";$("lc").value="";lmsg("تم تغيير رمز الدخول المشترك. أدخل الرمز الجديد.");$("lock").style.display="flex"}
-async function writeAll(pp,tt,cu,ow){var k;for(k in pp)await net("PUT","/people/"+k,await enc(pp[k]));for(k in tt)await net("PUT","/tx/"+k,await enc(tt[k]));await net("PUT","/cur",await enc(cu));if(ow)await net("PUT","/own",await enc(ow));await net("PUT","/chk",await enc("ok"))}
+async function writeAll(pp,tt,cu,ow){var k;for(k in pp)await net("PUT","/people/"+k,await enc(pp[k]));for(k in tt)await net("PUT","/tx/"+k,await enc(tt[k]));await net("PUT","/cur",await enc(cu));if(ow)await net("PUT","/own",await enc(ow));if(L.cfg&&Object.keys(L.cfg).length)await net("PUT","/cfg",await enc(L.cfg));await net("PUT","/chk",await enc("ok"))}
 async function rekey(v){var cn=norm(v).toLowerCase(),oldK=K,pp=L.people,tt=L.tx,cu=L.cur,ow=OWN;pend++;
   try{K=await mkKey(cn);await writeAll(pp,tt,cu,ow);GC=cn;try{localStorage.setItem(LK("hisab_gc"),cn)}catch(e){}toast("✔ تم تغيير رمز الدخول المشترك. أعطِ الرمز الجديد للشباب.")}
   catch(e){K=oldK;try{await writeAll(pp,tt,cu,ow)}catch(x){}toast("فشل التغيير، بقي الرمز القديم. أعد المحاولة.")}
@@ -191,12 +236,12 @@ function loadL(){
 function inp(t,cb){$("ipi").type="password";$("ipt").textContent=t;$("ipi").value="";$("ip").style.display="flex";$("ipi").focus();$("ipo").onclick=function(){var v=$("ipi").value;$("ip").style.display="none";cb(v)};$("ipc").onclick=function(){$("ip").style.display="none"}}
 $("ipi").onkeydown=function(e){if(e.key==="Enter")$("ipo").click()};
 function setMe(id){meId=id;try{localStorage.setItem(LK("hisab_me"),id)}catch(e){}$("who").style.display="none";whoOpen=false;render()}
-function showWho(){whoOpen=true;var h='<h2>👤 من أنت؟</h2>';
-  if(P.length)h+='<p class="note" style="margin:0 0 8px">اضغط على اسمك وأدخل رمزك الشخصي (أول مرة: تختار رمزك).</p><div class="chips">'+P.map(function(p){return '<span class="chip" data-w="'+esc(p.id)+'">'+esc(p.name)+(p.pin?'':' 🆕')+'</span>'}).join("")+'</div>';
-  else h+='<p class="note">لا توجد أسماء بعد. '+(isOwner?'أضف اسمك:':'اطلب من المالك أن يضيف اسمك.')+'</p>';
-  if(isOwner)h+='<label class="l">إضافة اسم جديد (للمالك)</label><div class="row"><input id="wn" placeholder="الاسم"><button id="wgo" style="flex:0 0 auto">إضافة</button></div>';
-  if(meId)h+='<button class="g" id="wx" style="width:100%;margin-top:10px">إلغاء</button>';
-  $("wbox").innerHTML=h;$("who").style.background=meId?"":"var(--bg)";$("who").style.display="flex"}
+function showWho(){whoOpen=true;var h='<div class="lbadge">👤</div><h2 class="ltitle">من أنت؟</h2>',op=(isOwner||L.cfg.open!==false);
+  if(P.length)h+='<div class="lmsg">اضغط على <b>اسمك</b> وأدخل رمزك الشخصي (أول مرة: تختار رمزك). 🆕 = لم يدخل بعد.</div><div class="chips" style="justify-content:center;margin:14px 0 0">'+P.map(function(p){return '<span class="chip" data-w="'+esc(p.id)+'" style="padding:10px 18px;font-size:16px">'+esc(p.name)+(p.pin?'':' 🆕')+'</span>'}).join("")+'</div>';
+  else h+='<div class="lmsg">لا توجد أسماء بعد. '+(op?'أضف اسمك بالأسفل.':'اطلب من المالك أن يضيف اسمك.')+'</div>';
+  if(op)h+='<div class="fld"><span class="fl">👋 جديد في المجموعة؟ اكتب اسمك</span><div class="row"><input id="wn" placeholder="اسمك" style="padding:14px;font-size:17px"><button id="wgo" style="flex:0 0 auto;padding:0 22px">انضمام</button></div><span class="fh">بعدها سنطلب منك اختيار رمزك الشخصي.</span></div>';
+  if(meId)h+='<div class="lrow"><button class="g" id="wx">إلغاء</button></div>';
+  $("wbox").innerHTML=h;$("who").style.display="flex"}
 $("wbox").onclick=function(e){var w=e.target.getAttribute("data-w");if(w){pickP(w);return}if(e.target.id==="wgo")newP($("wn").value.trim());if(e.target.id==="wx"){$("who").style.display="none";whoOpen=false}};
 var BAD={};
 function pickP(id){var b=BAD[id]||{n:0,u:0};if(Date.now()<b.u){toast("محاولات كثيرة، انتظر دقيقة ثم أعد المحاولة");return}
@@ -205,13 +250,19 @@ function pickP(id){var b=BAD[id]||{n:0,u:0};if(Date.now()<b.u){toast("محاول
     else newPin(id,p.name)})}
 function newPin(id,nm){inp("أهلاً "+nm+"، اختر رمزك الشخصي (4 خانات أو أكثر)",function(v1){if(v1.length<4){toast("الرمز 4 خانات على الأقل");return}inp("أعد كتابة الرمز للتأكيد",function(v2){if(v1!==v2)toast("الرمزان غير متطابقين، أعد المحاولة");else setPin(id,v1,nm)})})}
 function setPin(id,v,nm){if(v.length<4){toast("الرمز 4 خانات على الأقل");return}var sl=Math.random().toString(36).slice(2);hp(norm(v),sl).then(function(h){var p=L.people[id]||{name:nm||"?",ts:Date.now()};p.pin={s:sl,h:h};put("people",id,p);setMe(id)})}
-function newP(n){if(!isOwner||!n)return;if(S.people.indexOf(n)>-1){toast("هذا الاسم موجود، اخترْه من القائمة");return}newPin(uid(),n)}
+function newP(n){if(!n||!(isOwner||L.cfg.open!==false))return;n=n.trim();if(S.people.indexOf(n)>-1){toast("هذا الاسم موجود، اخترْه من القائمة");return}newPin(uid(),n)}
 $("chgMe").onclick=showWho;
+$("uneqBtn").onclick=function(){uneq=!uneq;render()};
+$("wts").oninput=function(e){var n=e.target.getAttribute("data-wv");if(n!==null)WV[n]=parseFloat(e.target.value)||1};
+function resetForm(){editId=null;uneq=false;WV={};$("it").value="";$("am").value="";$("nt").value="";$("dt").value=today();render()}
+$("cancelEd").onclick=resetForm;
+$("gnBtn").onclick=function(){if(!isOwner)return;L.cfg=Object.assign({},L.cfg,{name:$("gn").value.trim()});qsend("PUT","/cfg",L.cfg);loadL();toast("✔ تم حفظ اسم المجموعة")};
+$("openBtn").onclick=function(){if(!isOwner)return;L.cfg=Object.assign({},L.cfg,{open:L.cfg.open===false});qsend("PUT","/cfg",L.cfg);loadL()};
 $("bk").onclick=function(){if(!isOwner)return;ask("النسخة الاحتياطية غير مشفّرة، احفظها في مكان آمن. متابعة؟",function(){var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify({people:S.people,exp:S.exp},null,1)],{type:"application/json"}));a.download="hisab-backup-"+today()+".json";document.body.appendChild(a);a.click();a.remove()})};
 $("myPin").onclick=function(){var m=me();if(!m){showWho();return}if(!m.pin){newPin(meId,m.name);return}inp("رمزك الشخصي الحالي",function(v){vpin(v,m.pin.s,m.pin.h).then(function(ok){if(ok)newPin(meId,m.name);else toast("الرمز الحالي غير صحيح")})})};
 $("chgGc").onclick=function(){if(!isOwner)return;inp("رمز الدخول المشترك الجديد (4 أحرف أو أكثر)",function(v1){if(norm(v1).length<4){toast("الرمز قصير");return}inp("أعد كتابته للتأكيد",function(v2){if(norm(v1).toLowerCase()!==norm(v2).toLowerCase()){toast("الرمزان غير متطابقين");return}ask("سيُطلب الرمز الجديد من كل الشباب عند فتح التطبيق. متابعة؟",function(){rekey(v1)})})})};
 $("chgOw").onclick=function(){if(!isOwner)return;askNewOwner("رمز المالك الجديد (4 أحرف أو أكثر)",function(){toast("✔ تم تغيير رمز المالك")})};
-function mkOwn(v){var sl=Math.random().toString(36).slice(2);return hp(norm(v),sl).then(function(h){OWN={s:sl,h:h};job(enc(OWN).then(function(w){return net("PUT","/own",w)}))})}
+function mkOwn(v){var sl=Math.random().toString(36).slice(2);return hp(norm(v),sl).then(function(h){OWN={s:sl,h:h};qsend("PUT","/own",OWN)})}
 function ownOn(){isOwner=true;try{localStorage.setItem(LK("hisab_isowner"),"1")}catch(e){}render()}
 function askNewOwner(t,done){inp(t,function(v1){if(norm(v1).length<4){toast("الرمز قصير");return}inp("أعد كتابته للتأكيد",function(v2){if(norm(v1)!==norm(v2)){toast("الرمزان غير متطابقين");return}mkOwn(v1).then(done)})})}
 $("ownBtn").onclick=function(){
@@ -222,11 +273,11 @@ $("ownBtn").onclick=function(){
 $("outBtn").onclick=function(){meId="";isOwner=false;try{localStorage.removeItem(LK("hisab_me"));localStorage.removeItem(LK("hisab_isowner"))}catch(e){}render();showWho()};
 $("lockBtn").onclick=function(){ask("سيُطلب رمز الدخول المشترك عند فتح التطبيق على هذا الجهاز مرة ثانية. متابعة؟",function(){try{localStorage.removeItem(LK("hisab_gc"));localStorage.removeItem(LK("hisab_me"));localStorage.removeItem(LK("hisab_isowner"))}catch(e){}location.reload()})};
 /* ---- unlock ---- */
-function eye(el){var w=document.createElement("div");w.className="pw";w.style.marginTop=el.style.marginTop;el.style.marginTop="0";el.parentNode.insertBefore(w,el);w.appendChild(el);var b=document.createElement("span");b.className="eye";b.textContent="👁";b.onclick=function(){el.type=el.type==="password"?"text":"password";b.style.opacity=el.type==="text"?"1":".7"};w.appendChild(b)}
+function eye(el){var w=document.createElement("div");w.className="pw";el.parentNode.insertBefore(w,el);w.appendChild(el);var b=document.createElement("button");b.type="button";b.className="eye";b.setAttribute("aria-label","إظهار أو إخفاء الرمز");b.textContent="👁";b.onclick=function(){el.type=el.type==="password"?"text":"password";b.className="eye"+(el.type==="text"?" on":"");el.focus()};w.appendChild(b)}
 ["lc","lc2","lo","ipi"].forEach(function(i){eye($(i))});
-function lmsg(m){$("lmsg").textContent=m}
+function lmsg(m){var e=$("lmsg");e.textContent=m;e.className="lmsg"+(/غير صحيح|غير متطابق|خطأ|لا توجد|لا أستطيع|تعذّر|رفضت|انتهت|قصير|لا يدعم|❌|على الأقل/.test(m)?" err":"")}
 async function tryOpen(code){var r0=await ft(base()+"/chk.json");if(!r0.ok)throw{st:r0.status};var w=await r0.json();if(w===null)return "new";var cs=cands(code);for(var i=0;i<cs.length;i++){try{K=await mkKey(cs[i]);if(await dec(w)==="ok"){GC=cs[i];return "ok"}}catch(e){}}K=null;return "bad"}
-function finish(c){try{localStorage.setItem(LK("hisab_gc"),c)}catch(e){}$("lock").style.display="none";$("mode").style.display="block";pull();clearInterval(IV);IV=setInterval(pull,15000);try{if(ES)ES.close();ES=new EventSource(base()+".json");ES.addEventListener("put",kick);ES.addEventListener("patch",kick)}catch(e){}if(!VL){VL=1;document.addEventListener("visibilitychange",function(){if(!document.hidden)pull()})}}
+function finish(c){try{localStorage.setItem(LK("hisab_gc"),c)}catch(e){}$("lock").style.display="none";$("mode").style.display="block";status();flush();pull();clearInterval(IV);IV=setInterval(pull,15000);try{if(ES)ES.close();ES=new EventSource(base()+".json");ES.addEventListener("put",kick);ES.addEventListener("patch",kick)}catch(e){}if(!VL){VL=1;document.addEventListener("visibilitychange",function(){if(!document.hidden){flush();pull()}});window.addEventListener("online",function(){OFF=false;flush();pull()});window.addEventListener("offline",status)}}
 $("lgo").onclick=async function(){
   var c=$("lc").value;if(c.length<4){lmsg("الرمز 4 أحرف على الأقل");return}
   $("lgo").disabled=true;
@@ -248,11 +299,13 @@ $("lgo").onclick=async function(){
 $("lchk").onclick=function(){lmsg("جاري الفحص...");var t=Date.now();ft(C.url.replace(/\/+$/,"")+"/.json?shallow=true",{},0).then(function(r){lmsg("✅ الاتصال سليم (HTTP "+r.status+" خلال "+(Date.now()-t)+" ms)")},function(e){lmsg("❌ "+errText(e)+" | الإنترنت: "+(navigator.onLine?"متصل":"غير متصل"))})};
 $("lc").onkeydown=function(e){if(e.key==="Enter")$("lgo").click()};
 function setRoom(id,mk){C.room=id;creating=!!mk;try{localStorage.setItem("hisab_room",id)}catch(e){}
-  $("start").style.display="none";$("rmn").textContent=id;sig="";K=null;L={people:{},tx:{},cur:"ل.س"};
+  $("start").style.display="none";$("rmn").textContent=id;sig="";K=null;L={people:{},tx:{},cur:"ل.س",cfg:{}};
   try{meId=localStorage.getItem(LK("hisab_me"))||"";isOwner=localStorage.getItem(LK("hisab_isowner"))==="1"}catch(e){}
   if(mk)lmsg("مجموعة جديدة 🎉 اكتب رمز الدخول المشترك الذي تريده ثم اضغط دخول.");
   var gc="";try{gc=localStorage.getItem(LK("hisab_gc"))||""}catch(e){}
-  if(gc)tryOpen(gc).then(function(r){if(r==="ok")finish(GC);else try{localStorage.removeItem(LK("hisab_gc"))}catch(e){}}).catch(function(){})}
+  try{Q=JSON.parse(localStorage.getItem(LK("hisab_q"))||"[]")}catch(e){Q=[]}
+  if(gc)(async function(){var ok=false;try{var sn=localStorage.getItem(LK("hisab_snap"));if(sn){K=await mkKey(gc);var d=JSON.parse(sn);if(d.chk&&await dec(d.chk)==="ok"){GC=gc;ok=true;sig="snap";await applyRaw(d,true);finish(gc)}}}catch(e){}
+    if(!ok){K=null;sig="";tryOpen(gc).then(function(r){if(r==="ok")finish(GC);else try{localStorage.removeItem(LK("hisab_gc"))}catch(e){}}).catch(function(){})}})()}
 function leaveRoom(){try{localStorage.removeItem("hisab_room")}catch(e){}location.href=location.href.split("#")[0];location.reload()}
 function roomFrom(t){var m=String(t).match(/g=([A-Za-z0-9_-]+)/)||String(t).trim().match(/^([A-Za-z0-9_-]{6,})$/);return m?m[1]:""}
 $("stNew").onclick=function(){var a=new Uint8Array(7);crypto.getRandomValues(a);setRoom("g"+Array.prototype.map.call(a,function(x){return("0"+x.toString(16)).slice(-2)}).join(""),true)};
@@ -260,6 +313,7 @@ $("stJoin").onclick=function(){var id=roomFrom($("sj").value);if(!id){toast("ا�
 $("lback").onclick=leaveRoom;$("swGrp").onclick=function(){ask("الخروج من هذه المجموعة على هذا الجهاز؟ يمكنك العودة إليها بالرابط أو الكود.",leaveRoom)};
 $("invBtn").onclick=function(){var l=/^https?:/.test(location.href)?location.href.split("#")[0]+"#g="+C.room:"";var t="📨 انضم لحساب مجموعتنا\\n"+(l?"الرابط: "+l+"\\n":"")+"كود المجموعة: "+C.room+"\\nثم اطلب رمز الدخول المشترك من المالك.";if(navigator.share)navigator.share({text:t}).catch(function(){});else prompt("انسخ الدعوة:",t)};
 function init(){
+  if("serviceWorker" in navigator&&/^https?:/.test(location.protocol))navigator.serviceWorker.register("sw.js").catch(function(){});
   if(!(window.crypto&&crypto.subtle)){$("start").style.display="none";lmsg("هذا المتصفح لا يدعم التشفير. افتح الرابط من Chrome.");$("lgo").disabled=true;return}
   var id="";try{id=roomFrom(location.hash)||localStorage.getItem("hisab_room")||""}catch(e){}
   if(id)setRoom(id,false)
@@ -273,7 +327,7 @@ function calc(){
     var pt=(e.parts||[]).filter(function(x){return x in b});
     if(!pt.length||!(e.payer in b))return;
     b[e.payer]+=e.amount;paid[e.payer]+=e.amount;
-    pt.forEach(function(x){b[x]-=e.amount/pt.length});
+    var wt=e.w||{},tw=pt.reduce(function(a,x){return a+(wt[x]>0?wt[x]:1)},0);pt.forEach(function(x){b[x]-=e.amount*(wt[x]>0?wt[x]:1)/tw});
   });
   var cr=[],db=[];
   Object.keys(b).forEach(function(k){var v=Math.round(b[k]*100)/100;if(v>0.5)cr.push([k,v]);else if(v<-0.5)db.push([k,-v])});
@@ -301,6 +355,11 @@ function render(){
   th+=pe.map(function(e){var b=e.to===meN?'<button class="s" data-ok="'+esc(e.id)+'">استلمت ✓</button> <button class="x" data-no="'+esc(e.id)+'">✕</button>':e.from===meN?'<button class="x" data-no="'+esc(e.id)+'">إلغاء</button>':'';return '<div class="it"><div>⏳ <b>'+esc(e.from)+'</b> ← <b>'+esc(e.to)+'</b><small>'+fmt(e.amount)+' • بانتظار تأكيد المستلم</small></div>'+b+'</div>'}).join("");
   $("tr").innerHTML=th||'<div class="empty">الحساب متساوي ✅</div>';
   $("meBox").innerHTML=me()?'👤 أنت: <b>'+esc(me().name)+'</b>'+(isOwner?' • 👑 مالك':''):'لم تحدد هويتك بعد';
+  var gnm=(L.cfg&&L.cfg.name)||"حساب الشباب";$("gname").textContent=gnm;document.title=gnm;if(document.activeElement!==$("gn"))$("gn").value=(L.cfg&&L.cfg.name)||"";
+  $("openBtn").textContent=(L.cfg.open!==false?"🔓":"🔒")+" السماح للمنضمّين بإضافة أنفسهم: "+(L.cfg.open!==false?"مفعّل":"موقوف");
+  $("uneqBtn").className="chip"+(uneq?" on":"");
+  $("wts").innerHTML=uneq?S.people.filter(function(p){return sel[p]}).map(function(p,i){return '<div class="row" style="align-items:center;margin-top:6px"><span>'+esc(p)+'</span><input type="number" min="0" step="0.5" value="'+(WV[p]>0?WV[p]:1)+'" data-wv="'+esc(p)+'"></div>'}).join(""):"";
+  $("addE").textContent=editId?"حفظ التعديل":"حفظ المصروف";$("cancelEd").style.display=editId?"block":"none";
   $("ownBtn").textContent=isOwner?"🔓 خروج من المالك":"🔐 وضع المالك";
   $("addRow").style.display=isOwner?"flex":"none";$("dz").style.display=isOwner?"block":"none";$("cur").disabled=!isOwner;
   var ks=Object.keys(c.ct),mx=Math.max.apply(null,ks.map(function(k){return c.ct[k]}).concat([1]));
@@ -314,7 +373,7 @@ function renderLog(){
   var l=S.exp.filter(function(e){if(f>-1&&(e.type==="p"||(e.cat||0)!==f))return false;if(q&&(e.name||"").indexOf(q)<0&&(e.payer||e.from||"").indexOf(q)<0)return false;return true}).reverse();
   $("hist").innerHTML=l.length?l.map(function(e){
     if(e.type==="p")return '<div class="it"><div><b>💵 دفعة: '+esc(e.from)+' ← '+esc(e.to)+'</b><small>'+esc(e.date||"")+'</small></div><div><b>'+fmt(e.amount)+'</b> '+(isOwner?'<button class="x" data-re="'+esc(e.id)+'">🗑</button>':'')+'</div></div>';
-    return '<div class="it"><div><b>'+CATS[e.cat||0][0]+' '+esc(e.name)+'</b><small>دفع: '+esc(e.payer)+' • '+esc(e.date||"")+' • بين '+(e.parts||[]).length+(e.by&&L.people[e.by]?' • سجّله '+esc(L.people[e.by].name):'')+(e.note?' • '+esc(e.note):'')+'</small></div><div><b>'+fmt(e.amount)+'</b> '+(isOwner||e.by===meId?'<button class="x" data-re="'+esc(e.id)+'">🗑</button>':'')+'</div></div>'}).join(""):'<div class="empty">ما في عمليات</div>';
+    return '<div class="it"><div><b>'+CATS[e.cat||0][0]+' '+esc(e.name)+'</b><small>دفع: '+esc(e.payer)+' • '+esc(e.date||"")+' • بين '+(e.parts||[]).length+(e.by&&L.people[e.by]?' • سجّله '+esc(L.people[e.by].name):'')+(e.note?' • '+esc(e.note):'')+'</small></div><div><b>'+fmt(e.amount)+'</b> '+(isOwner||e.by===meId?'<button class="x" data-ed="'+esc(e.id)+'">✏️</button><button class="x" data-re="'+esc(e.id)+'">🗑</button>':'')+'</div></div>'}).join(""):'<div class="empty">ما في عمليات</div>';
 }
 function show(t){document.querySelectorAll(".tab").forEach(function(x){x.classList.toggle("on",x.id==="t-"+t)});document.querySelectorAll("#nv button").forEach(function(b){b.classList.toggle("on",b.getAttribute("data-t")===t)});scrollTo(0,0)}
 $("nv").onclick=function(e){var b=e.target.closest("button");if(b)show(b.getAttribute("data-t"))};
@@ -335,15 +394,18 @@ $("addE").onclick=function(){
   if(!pt.length){alert("اختر مين يشارك بالحساب");return}
   if(!me()){showWho();return}
   if(!isOwner)pd=me().name;
-  put("tx",uid(),{type:"e",by:meId,name:n,amount:a,payer:pd,parts:pt,cat:cat,date:$("dt").value||today(),note:$("nt").value.trim(),ts:Date.now()});
-  $("it").value="";$("am").value="";$("nt").value="";toast("✔ تم حفظ المصروف");show("set");
+  var old=editId?L.tx[editId]:null,wm=null;if(uneq){wm={};pt.forEach(function(x){wm[x]=WV[x]>0?WV[x]:1})}
+  put("tx",editId||uid(),{type:"e",by:old?old.by:meId,name:n,amount:a,payer:pd,parts:pt,cat:cat,date:$("dt").value||today(),note:$("nt").value.trim(),ts:old?old.ts:Date.now(),w:wm});
+  var was=!!editId;resetForm();toast(was?"✔ تم حفظ التعديل":"✔ تم حفظ المصروف");show("set");
 };
 $("tr").onclick=function(e){var t=e.target,mn=(me()||{}).name;
   var rm0=t.getAttribute("data-rem");if(rm0!==null){var y=TR[rm0];if(!y)return;var tx="🧾 تذكير: "+y.from+"، عليك "+fmt(y.amt)+" لـ "+y.to+". افتح التطبيق وسجّل الدفع بعد التسليم.";if(navigator.share)navigator.share({text:tx}).catch(function(){});else window.open("https://wa.me/?text="+encodeURIComponent(tx),"_blank");return}
   var i=t.getAttribute("data-pay");if(i!==null){var x=TR[i];if(!x||x.from!==mn)return;ask("تأكيد: أنت دفعت "+x.to+" مبلغ "+fmt(x.amt)+"؟ يحتاج الأمر لتأكيد الاستلام منه.",function(){put("tx",uid(),{type:"p",st:"w",from:x.from,to:x.to,amount:x.amt,date:today(),ts:Date.now(),by:meId});toast("✔ أُرسل للمستلم للتأكيد")});return}
   var o=t.getAttribute("data-ok");if(o){var p=L.tx[o];if(!p||p.to!==mn)return;ask("تأكيد استلام "+fmt(p.amount)+" من "+p.from+"؟",function(){p.st="ok";put("tx",o,p);toast("✔ تم تأكيد الاستلام")});return}
   var n=t.getAttribute("data-no");if(n){var q=L.tx[n];if(!q||(q.to!==mn&&q.from!==mn&&!isOwner))return;ask("إلغاء هذه الدفعة؟",function(){rm("tx",n)})}};
-$("hist").onclick=function(e){var b=e.target.closest("button");if(!b)return;var id=b.getAttribute("data-re");ask("حذف هذه العملية؟",function(){rm("tx",id)})};
+$("hist").onclick=function(e){var b=e.target.closest("button");if(!b)return;
+  var ed=b.getAttribute("data-ed");if(ed){var q=L.tx[ed];if(!q||(!isOwner&&q.by!==meId))return;editId=ed;$("it").value=q.name;$("am").value=q.amount;$("nt").value=q.note||"";$("dt").value=q.date||today();cat=q.cat||0;sel={};S.people.forEach(function(p){sel[p]=q.parts.indexOf(p)>-1});uneq=!!q.w;WV=Object.assign({},q.w||{});render();if(isOwner)$("pd").value=q.payer;show("add");return}
+  var id=b.getAttribute("data-re");ask("حذف هذه العملية؟",function(){rm("tx",id)})};
 $("q").oninput=renderLog;$("fc").onchange=renderLog;
 $("cur").onchange=function(){if(!isOwner)return;setCur($("cur").value.trim()||"ل.س")};
 $("imp").onclick=function(){if(!isOwner)return;ask("استيراد حسابات النسخة السابقة (الأسماء والمصاريف والدفعات) إلى هذا الحساب المشفّر؟",function(){
