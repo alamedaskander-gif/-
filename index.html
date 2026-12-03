@@ -4,7 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#17795a"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="حساب الشباب">
-<title>حساب الشباب</title>
+<title>حساب الشباب</title>\n<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
+<link rel="apple-touch-icon" href="./icons/icon-192.png">
+
 <style>
 :root{--bg:#f4f2ec;--card:#fff;--tx:#18211c;--mu:#6d7872;--ac:#17795a;--ac2:#2fae83;--acx:#fff;--bd:#e6e3da;--red:#c0432f;--grn:#17795a;--sh:0 6px 22px rgba(30,40,35,.07);color-scheme:light}
 :root[data-theme="dark"]{--bg:#0f1512;--card:#18211d;--tx:#eef3f0;--mu:#93a19a;--ac:#34b88a;--ac2:#1f8f69;--acx:#06120d;--bd:#26322c;--red:#f08f7e;--grn:#5fd6a8;--sh:0 6px 22px rgba(0,0,0,.35);color-scheme:dark}
@@ -346,6 +349,15 @@ $("copy").onclick=function(){
 };
 $("dt").value=today();
 render();init();
+</script>
+<script>
+if ("serviceWorker" in navigator && location.protocol === "https:") {
+  window.addEventListener("load", function () {
+    navigator.serviceWorker.register("./sw.js").catch(function (err) {
+      console.warn("Service worker registration failed:", err);
+    });
+  });
+}
 </script>
 </body>
 </html>
