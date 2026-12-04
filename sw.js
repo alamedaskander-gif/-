@@ -1,77 +1,93 @@
 
 const CACHE_NAME = "hisab-v8";
+const OLD_CACHE_NAMES = ["hisab-v7"];
 
 const APP_SHELL = [
-  new URL("./index.html", self.registration.scope).href,
-  new URL("./manifest.webmanifest", self.registration.scope).href,
-  new URL("./icon.svg", self.registration.scope).href
+  "./index.html",
+  "./manifest.webmanifest",
+  "./icon-192.png",
+  "./icon-512.png"
 ];
 
-// تثبيت النسخة الجديدة وتجهيز ملفاتها دون تفعيلها فوراً
 self.addEventListener("install", event => {
   event.waitUntil(
-    caches.open(CACHE_NAME).then(cache => {
-      return cache.addAll(APP_SHELL);
+    caches.open(CACHE_NAME).then(async cache => {
+      const requests = APP_SHELL.map(path =>
+        new Request(new URL(path, self.registration.scope), {
+          cache: "reload"
+        })
+      );
+
+      await cache.addAll(requests);
     })
   );
 });
 
-// انتظار موافقة المستخدم على التحديث
+// لا يتم تفعيل النسخة الجديدة إلا بطلب صريح من المستخدم.
 self.addEventListener("message", event => {
-  if (event.data === "SKIP" || event.data === "SKIP_WAITING") {
+  if (
+    event.data === "SKIP" ||
+    event.data === "SKIP_WAITING"
+  ) {
     self.skipWaiting();
   }
 });
 
-// التفعيل بعد موافقة المستخدم
 self.addEventListener("activate", event => {
   event.waitUntil(
-    caches.keys().then(keys =>
-      Promise.all(
-        keys
-          .filter(key =>
-            key.startsWith("hisab-v") && key !== CACHE_NAME
-          )
-          .map(key => caches.delete(key))
-      )
+    Promise.all(
+      OLD_CACHE_NAMES.map(name => caches.delete(name))
     ).then(() => self.clients.claim())
   );
 });
 
-// استخدام الملفات المخزنة أولاً للحفاظ على النسخة الحالية
 self.addEventListener("fetch", event => {
   const request = event.request;
 
-  if (
-    request.method !== "GET" ||
-    new URL(request.url).origin !== self.location.origin
-  ) {
+  if (request.method !== "GET") return;
+
+  const url = new URL(request.url);
+
+  if (url.origin !== self.location.origin) return;
+
+  const scopeURL = new URL(self.registration.scope);
+
+  if (!url.pathname.startsWith(scopeURL.pathname)) return;
+
+  // صفحات الموقع: استخدم النسخة المخزنة حتى يوافق المستخدم على التحديث.
+  if (request.mode === "navigate") {
+    event.respondWith(
+      caches.open(CACHE_NAME).then(async cache => {
+        const indexURL = new URL(
+          "./index.html",
+          self.registration.scope
+        );
+
+        const cachedPage = await cache.match(indexURL);
+
+        if (cachedPage) return cachedPage;
+
+        return fetch(request);
+      })
+    );
+
     return;
   }
 
+  // الملفات الأخرى: المخزّن أولاً، ثم الشبكة عند عدم وجود نسخة.
   event.respondWith(
-    caches.match(request).then(cached => {
+    caches.open(CACHE_NAME).then(async cache => {
+      const cached = await cache.match(request);
+
       if (cached) return cached;
 
-      return fetch(request).then(response => {
-        if (response && response.ok) {
-          const copy = response.clone();
+      const response = await fetch(request);
 
-          caches.open(CACHE_NAME).then(cache => {
-            cache.put(request, copy);
-          });
-        }
+      if (response.ok && response.type === "basic") {
+        await cache.put(request, response.clone());
+      }
 
-        return response;
-      }).catch(() => {
-        if (request.mode === "navigate") {
-          return caches.match(
-            new URL("./index.html", self.registration.scope).href
-          );
-        }
-
-        return Response.error();
-      });
+      return response;
     })
   );
 });
