@@ -395,19 +395,38 @@ function checkForUpdate(manual){
   if(manual)toast("⏳ جاري البحث عن تحديث...");
 
   SWREG.update().then(function(){
+
     if(SWREG.waiting){
       showUpd(SWREG.waiting);
       if(manual)toast("✔ يوجد تحديث جديد جاهز.");
-    }else if(SWREG.installing){
+      return;
+    }
+
+    var worker = SWREG.installing;
+
+    if(worker){
       if(manual)toast("⏳ عُثر على تحديث، جارٍ تجهيزه...");
-    }else if(manual){
+
+      function checkState(){
+        if(worker.state === "installed" &&
+           navigator.serviceWorker.controller){
+          showUpd(SWREG.waiting || worker);
+          if(manual)toast("✔ التحديث جاهز. يمكنك تثبيته الآن.");
+        }
+      }
+      worker.addEventListener("statechange",checkState);
+      checkState();
+      return;
+    }
+
+    if(manual){
       toast("✔ أنت على آخر إصدار ("+APPV+")");
     }
+
   }).catch(function(){
     if(manual)toast("تعذّر فحص التحديث. تحقق من الإنترنت.");
   });
 }
-
 $("updChk").onclick=function(){
   checkForUpdate(true);
 };
