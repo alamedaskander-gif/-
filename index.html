@@ -459,7 +459,7 @@ if("serviceWorker" in navigator&&/^https?:/.test(location.protocol)){
     }
   });
 }
-{$("start").style.display="none";lmsg("هذا المتصفح لا يدعم التشفير. افتح الرابط من Chrome.");$("lgo").disabled=true;return}
+if (!window.crypto || !window.crypto.subtle) {   $("start").style.display = "none";   lmsg("هذا المتصفح لا يدعم التشفير. افتح الرابط من Chrome.");   $("lgo").disabled = true;   return; }
   var hid=roomFrom(location.hash),st="";try{st=localStorage.getItem("hisab_room")||""}catch(e){}
   if(hid&&hid!==st){stmsg("⏳ جاري فتح المجموعة...");
     checkRoom(hid).then(function(r){if(r==="yes"){stmsg("");setRoom(hid,false)}else{stmsg("❌ لا توجد مجموعة بهذا الرابط. تأكد من الرابط أو اطلب دعوة جديدة من المالك.",true);try{history.replaceState(null,"",location.pathname)}catch(e){}}}).catch(function(e){stmsg("❌ تعذّر فتح المجموعة. "+errText(e),true)});return}
