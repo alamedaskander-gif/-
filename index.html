@@ -189,7 +189,7 @@ function applyTheme(){var t=S.theme||(window.matchMedia&&matchMedia("(prefers-co
 /* ---- data layer (encrypted) ---- */
 var FBU="https://hisab-10d98-default-rtdb.firebaseio.com",creating=false;C={url:FBU,room:""};
 function LK(k){return k+"_"+C.room}
-var K=null,OWN=null,meId="",isOwner=false,sig="",ES=null,tm=0,whoOpen=false,lmode="enter";
+var K=null,OWN=null,meId="",isOwner=false,sig="",ES=null,tm=0,whoOpen=false,lmode="enter",joinByInvite=false;
 var E8=new TextEncoder(),D8=new TextDecoder();
 function fail(){toast("تعذّر الحفظ. تأكد من الإنترنت.")}
 function b64(u){var s="";for(var i=0;i<u.length;i++)s+=String.fromCharCode(u[i]);return btoa(s)}
@@ -259,20 +259,22 @@ function inp(t,cb,pl){$("ipi").type=pl?"text":"password";$("ipt").textContent=t;
 $("ipi").onkeydown=function(e){if(e.key==="Enter")$("ipo").click()};
 function setMe(id){meId=id;try{localStorage.setItem(LK("hisab_me"),id)}catch(e){}$("who").style.display="none";whoOpen=false;render()}
 function showWho(){whoOpen=true;var h='<div class="lbadge">👤</div><h2 class="ltitle">من أنت؟</h2>',op=(isOwner||L.cfg.open!==false);
-  if(P.length)h+='<div class="lmsg">اضغط على <b>اسمك</b> وأدخل رمزك الشخصي (أول مرة: تختار رمزك). 🆕 = لم يدخل بعد.</div><div class="chips" style="justify-content:center;margin:14px 0 0">'+P.map(function(p){return '<span class="chip" data-w="'+esc(p.id)+'" style="padding:10px 18px;font-size:16px">'+esc(p.name)+(p.pin?'':' 🆕')+'</span>'}).join("")+'</div>';
-  else h+='<div class="lmsg">لا توجد أسماء بعد. '+(op?'أضف اسمك بالأسفل.':'اطلب من المالك أن يضيف اسمك.')+'</div>';
-  if(op)h+='<div class="fld"><span class="fl">👋 جديد في المجموعة؟ اكتب اسمك</span><div class="row"><input id="wn" placeholder="اسمك" style="padding:14px;font-size:17px"><button id="wgo" style="flex:0 0 auto;padding:0 22px">انضمام</button></div><span class="fh">بعدها سنطلب منك اختيار رمزك الشخصي.</span></div>';
+  if(joinByInvite)h+='<div class="lmsg">انضممت عبر كود الدعوة. اكتب اسمك بنفسك واختر رمزك الشخصي، وسيُضاف اسمك إلى المجموعة.</div><div class="fld"><span class="fl">👋 اسمك الشخصي</span><input id="inviteName" placeholder="اكتب اسمك" style="padding:14px;font-size:17px"><button id="inviteJoin" style="width:100%;margin-top:10px">متابعة واختيار رمزي الشخصي</button></div>';
+  if(P.length)h+='<div class="lmsg">أو اختر اسمك من الأسماء الموجودة وأدخل رمزك الشخصي (أول مرة: تختار رمزك). 🆕 = لم يدخل بعد.</div><div class="chips" style="justify-content:center;margin:14px 0 0">'+P.map(function(p){return '<span class="chip" data-w="'+esc(p.id)+'" style="padding:10px 18px;font-size:16px">'+esc(p.name)+(p.pin?'':' 🆕')+'</span>'}).join("")+'</div>';
+  else if(!joinByInvite)h+='<div class="lmsg">لا توجد أسماء بعد. '+(op?'أضف اسمك بالأسفل.':'اطلب من المالك أن يضيف اسمك.')+'</div>';
+  if(op)h+='<div class="fld"><span class="fl">👋 إضافة اسم بالطريقة الحالية</span><div class="row"><input id="wn" placeholder="اسم الأخ" style="padding:14px;font-size:17px"><button id="wgo" style="flex:0 0 auto;padding:0 22px">انضمام</button></div><span class="fh">بعدها سنطلب اختيار الرمز الشخصي.</span></div>';
   if(meId)h+='<div class="lrow"><button class="g" id="wx">إلغاء</button></div>';
   $("wbox").innerHTML=h;$("who").style.display="flex"}
-$("wbox").onclick=function(e){var w=e.target.getAttribute("data-w");if(w){pickP(w);return}if(e.target.id==="wgo")newP($("wn").value.trim());if(e.target.id==="wx"){$("who").style.display="none";whoOpen=false}};
+$("wbox").onclick=function(e){var w=e.target.getAttribute("data-w");if(w){pickP(w);return}if(e.target.id==="inviteJoin")newInviteP($("inviteName").value.trim());if(e.target.id==="wgo")newP($("wn").value.trim());if(e.target.id==="wx"){$("who").style.display="none";whoOpen=false}};
 var BAD={};
 function pickP(id){var b=BAD[id]||{n:0,u:0};if(Date.now()<b.u){toast("محاولات كثيرة، انتظر دقيقة ثم أعد المحاولة");return}
   ft(base()+"/people/"+id+".json").then(function(r){return r.json()}).then(function(w){return w?dec(w):L.people[id]}).catch(function(){return L.people[id]}).then(function(p){if(!p)return;L.people[id]=p;
     if(p.pin)inp("الرمز الشخصي لـ "+p.name,function(v){vpin(v,p.pin.s,p.pin.h).then(function(ok){if(ok){BAD[id]=null;setMe(id)}else{b.n++;if(b.n>=5){b.u=Date.now()+60000;b.n=0}BAD[id]=b;toast("الرمز الشخصي غير صحيح")}})});
     else newPin(id,p.name)})}
 function newPin(id,nm){inp("أهلاً "+nm+"، اختر رمزك الشخصي (4 خانات أو أكثر)",function(v1){if(v1.length<4){toast("الرمز 4 خانات على الأقل");return}inp("أعد كتابة الرمز للتأكيد",function(v2){if(v1!==v2)toast("الرمزان غير متطابقين، أعد المحاولة");else setPin(id,v1,nm)})})}
-function setPin(id,v,nm){if(v.length<4){toast("الرمز 4 خانات على الأقل");return}var sl=Math.random().toString(36).slice(2);hp(norm(v),sl).then(async function(h){var p=L.people[id]||{name:nm||"?",ts:Date.now()};p.pin={s:sl,h:h};delete p.oc;if(isOwner&&OWNTMP){try{p.oc=await sealOwn(OWNTMP,norm(v))}catch(e){}OWNTMP=""}put("people",id,p);setMe(id)})}
+function setPin(id,v,nm){if(v.length<4){toast("الرمز 4 خانات على الأقل");return}var sl=Math.random().toString(36).slice(2);hp(norm(v),sl).then(async function(h){var p=L.people[id]||{name:nm||"?",ts:Date.now()};p.pin={s:sl,h:h};delete p.oc;if(isOwner&&OWNTMP){try{p.oc=await sealOwn(OWNTMP,norm(v))}catch(e){}OWNTMP=""}put("people",id,p);setMe(id);joinByInvite=false})}
 function newP(n){if(!n||!(isOwner||L.cfg.open!==false))return;n=n.trim();if(S.people.indexOf(n)>-1){toast("هذا الاسم موجود، اخترْه من القائمة");return}newPin(uid(),n)}
+function newInviteP(n){n=String(n||"").trim();if(!n){toast("اكتب اسمك أولاً");return}if(S.people.indexOf(n)>-1){toast("هذا الاسم موجود بالفعل. اختره من القائمة وأدخل رمزك الشخصي.");return}newPin(uid(),n)}
 $("chgMe").onclick=showWho;
 $("svCopy").onclick=function(){copyTxt(SVT)};$("svX").onclick=function(){clearTimeout(SVH);$("sv").style.display="none"};
 $("gcShow").onclick=function(){if(!isOwner)return;showSecret("رمز الدخول المشترك",[{l:"رمز الدخول المشترك",v:GC},{l:"كود المجموعة",v:C.room}],"لا تعرضه أمام أحد. يختفي هذا العرض بعد دقيقة.")};
@@ -362,11 +364,11 @@ function stmsg(t,err){var e=$("stmsg");e.style.display=t?"block":"none";e.textCo
 function checkRoom(id){return ft(FBU.replace(/\/+$/,"")+"/rooms/"+encodeURIComponent(id)+"/chk.json").then(function(r){if(!r.ok)throw{st:r.status};return r.json()}).then(function(w){return w===null?"none":"yes"})}
 $("stJoin").onclick=function(){var id=roomFrom($("sj").value);if(!id){stmsg("الصق كود المجموعة أو رابط الدعوة أولاً.",true);return}
   var b=$("stJoin");b.disabled=true;stmsg("⏳ جاري البحث عن المجموعة...");
-  checkRoom(id).then(function(r){b.disabled=false;if(r==="none")stmsg("❌ لا توجد مجموعة بهذا الكود. تأكد من الكود أو اطلب دعوة جديدة من المالك.",true);else{stmsg("");setRoom(id,false);lmsg("✅ تم العثور على المجموعة. اكتب رمز الدخول المشترك (يعطيه لك المالك).")}}).catch(function(e){b.disabled=false;stmsg("❌ تعذّر البحث. "+errText(e),true)})};
+  checkRoom(id).then(function(r){b.disabled=false;if(r==="none")stmsg("❌ لا توجد مجموعة بهذا الكود. تأكد من الكود أو اطلب دعوة جديدة من المالك.",true);else{stmsg("");joinByInvite=true;setRoom(id,false);lmsg("✅ تم العثور على المجموعة. اكتب رمز الدخول المشترك، وبعدها أدخل اسمك ورمزك الشخصي.")}}).catch(function(e){b.disabled=false;stmsg("❌ تعذّر البحث. "+errText(e),true)})};
 $("lback").onclick=leaveRoom;$("swGrp").onclick=function(){ask("الخروج من هذه المجموعة على هذا الجهاز؟ يمكنك العودة إليها بالرابط أو الكود.",leaveRoom)};
 function toastAct(m,l,fn){var t=$("toast");t.textContent=m+" ";var b=document.createElement("button");b.textContent=l;b.style.cssText="margin-right:10px;padding:5px 14px;border-radius:10px;background:#fff;color:#111";b.onclick=function(){t.style.display="none";fn()};t.appendChild(b);t.style.display="block";clearTimeout(t._h);t._h=setTimeout(function(){t.style.display="none"},7000)}
 
-var APPV="9.1",SWREG=null,UPDGO=false,UPDRELOADING=false;
+var APPV="9.2",SWREG=null,UPDGO=false,UPDRELOADING=false;
 
 function showUpd(w){
   if(!w)return;
@@ -481,7 +483,7 @@ if("serviceWorker" in navigator&&/^https?:/.test(location.protocol)){
 if (!window.crypto || !window.crypto.subtle) {   $("start").style.display = "none";   lmsg("هذا المتصفح لا يدعم التشفير. افتح الرابط من Chrome.");   $("lgo").disabled = true;   return; }
   var hid=roomFrom(location.hash),st="";try{st=localStorage.getItem("hisab_room")||""}catch(e){}
   if(hid&&hid!==st){stmsg("⏳ جاري فتح المجموعة...");
-    checkRoom(hid).then(function(r){if(r==="yes"){stmsg("");setRoom(hid,false)}else{stmsg("❌ لا توجد مجموعة بهذا الرابط. تأكد من الرابط أو اطلب دعوة جديدة من المالك.",true);try{history.replaceState(null,"",location.pathname)}catch(e){}}}).catch(function(e){stmsg("❌ تعذّر فتح المجموعة. "+errText(e),true)});return}
+    checkRoom(hid).then(function(r){if(r==="yes"){stmsg("");joinByInvite=true;setRoom(hid,false)}else{stmsg("❌ لا توجد مجموعة بهذا الرابط. تأكد من الرابط أو اطلب دعوة جديدة من المالك.",true);try{history.replaceState(null,"",location.pathname)}catch(e){}}}).catch(function(e){stmsg("❌ تعذّر فتح المجموعة. "+errText(e),true)});return}
   if(hid||st)setRoom(hid||st,false)
 }
 /* ---- logic ---- */
