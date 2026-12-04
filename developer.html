@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b2e26">
+  <title>لوحة المطوّر | حساب الأخوة</title>
+  <style>
+    :root{--bg:#f3f5f2;--card:#fff;--ink:#17231e;--muted:#6b7871;--green:#0b5b43;--gold:#c9a55a;--line:#e2e8e3;--red:#b42318}
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--bg);color:var(--ink);font-family:Tahoma,"Segoe UI",sans-serif;line-height:1.65}
+    header{background:linear-gradient(135deg,#061a16,#0b5b43);color:#fff;padding:26px 18px}
+    .head,main{max-width:980px;margin:auto}
+    .head{display:flex;align-items:center;justify-content:space-between;gap:14px}
+    h1{font-size:23px;margin:0}.sub{color:#d5e4dc;font-size:13px;margin:4px 0 0}
+    .mark{border:1px solid #c9a55a;color:#f1d89f;border-radius:12px;padding:7px 11px;font-size:12px;white-space:nowrap}
+    main{padding:24px 16px 50px}
+    .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;margin-bottom:16px;box-shadow:0 7px 22px #10271a0b}
+    .login{max-width:440px;margin:30px auto}
+    h2{font-size:18px;margin:0 0 12px}
+    label{display:block;color:var(--muted);font-size:13px;margin:13px 0 5px}
+    input{width:100%;padding:13px;border:1px solid #cfd9d2;border-radius:11px;background:#fff;font:inherit;direction:ltr;text-align:left}
+    button{border:0;border-radius:11px;padding:12px 17px;background:var(--green);color:white;font:inherit;font-weight:bold;cursor:pointer}
+    button:disabled{opacity:.55;cursor:wait}
+    .full{width:100%;margin-top:16px}
+    .secondary{background:#edf3ef;color:var(--green);border:1px solid var(--line)}
+    .msg{font-size:13px;margin-top:12px;color:var(--muted);min-height:22px}
+    .msg.error{color:var(--red)}
+    .hidden{display:none!important}
+    .grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+    .metric{background:#f8faf8;border:1px solid var(--line);border-radius:14px;padding:15px}
+    .metric b{display:block;font-size:25px;color:var(--green)}
+    .metric span{font-size:12px;color:var(--muted)}
+    .notice{background:#fff8e8;border:1px solid #f0dfb8;color:#654d1e;border-radius:13px;padding:13px 15px;font-size:13px}
+    .topline{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+    .muted{color:var(--muted);font-size:13px}
+    .empty{padding:24px 10px;text-align:center;color:var(--muted);border:1px dashed #cbd6ce;border-radius:13px}
+    code{direction:ltr;unicode-bidi:embed;overflow-wrap:anywhere}
+    footer{text-align:center;color:var(--muted);font-size:12px;padding:12px}
+    @media(max-width:700px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.head{align-items:flex-start;flex-direction:column}h1{font-size:20px}}
+  </style>
+</head>
+<body>
+<header>
+  <div class="head">
+    <div>
+      <h1>لوحة المطوّر — حساب الأخوة</h1>
+      <p class="sub">منطقة إدارية مستقلة لمتابعة إحصائيات التطبيق</p>
+    </div>
+    <div class="mark">دخول مقيّد لحساب المطوّر</div>
+  </div>
+</header>
+
+<main>
+  <section id="loginCard" class="card login">
+    <h2>تسجيل دخول المطوّر</h2>
+    <p class="muted">استخدم حساب البريد وكلمة المرور الذي أنشأته في Firebase Authentication.</p>
+    <form id="loginForm">
+      <label for="email">البريد الإلكتروني</label>
+      <input id="email" type="email" autocomplete="username" required>
+      <label for="password">كلمة المرور</label>
+      <input id="password" type="password" autocomplete="current-password" required>
+      <button id="loginBtn" class="full" type="submit">دخول آمن</button>
+    </form>
+    <div id="loginMsg" class="msg" role="status"></div>
+  </section>
+
+  <section id="dashboard" class="hidden">
+    <div class="card">
+      <div class="topline">
+        <div>
+          <h2>نظرة عامة</h2>
+          <div class="muted">تم التحقق من هوية حساب المطوّر.</div>
+        </div>
+        <button id="logoutBtn" class="secondary" type="button">تسجيل الخروج</button>
+      </div>
+      <p class="muted">حالة الاتصال: <strong id="authState">مُصادَق عليه</strong></p>
+    </div>
+
+    <div class="card">
+      <h2>مؤشرات الاستخدام</h2>
+      <div class="grid">
+        <div class="metric"><b>—</b><span>المستخدمون الفريدون</span></div>
+        <div class="metric"><b>—</b><span>الأجهزة / التثبيتات</span></div>
+        <div class="metric"><b>—</b><span>المجموعات المنشأة</span></div>
+        <div class="metric"><b>—</b><span>التحديثات الناجحة</span></div>
+      </div>
+      <p class="muted">لن تظهر أرقام حتى يتم تنفيذ نظام جمع الإحصائيات والتحقق من الأحداث.</p>
+    </div>
+
+    <div class="card">
+      <h2>بيانات Firestore</h2>
+      <div id="dataState" class="empty">جارٍ فحص مجموعة developer_stats…</div>
+    </div>
+
+    <div class="notice">
+      تنبيه أمني: هذه الصفحة لا تمنح صلاحيات بحد ذاتها. حماية البيانات تعتمد على قواعد Firestore المنشورة والتحقق من UID في Firebase Authentication. لا تضع كلمة المرور أو مفاتيح Service Account داخل هذا الملف.
+    </div>
+  </section>
+</main>
+<footer>حساب الأخوة · لوحة المطوّر</footer>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script>
+"use strict";
+
+const DEVELOPER_UID = "qBcQxDh01WO8El1AOHXFaDoNnp62";
+const firebaseConfig = {
+  apiKey: "AIzaSyA8jin57e4RyU5nAgH27x2jRMB09Hj7EOE",
+  authDomain: "hisab-10d98.firebaseapp.com",
+  databaseURL: "https://hisab-10d98-default-rtdb.firebaseio.com",
+  projectId: "hisab-10d98",
+  storageBucket: "hisab-10d98.firebasestorage.app",
+  messagingSenderId: "149449446428",
+  appId: "1:149449446428:web:f9016f76d833baea9c3bd9",
+  measurementId: "G-RTD12FJGE1"
+};
+
+firebase.initializeApp(firebaseConfig);
+const auth = firebase.auth();
+const db = firebase.firestore();
+
+const $ = id => document.getElementById(id);
+const loginCard = $("loginCard");
+const dashboard = $("dashboard");
+const loginMsg = $("loginMsg");
+
+function showMessage(message, isError=false) {
+  loginMsg.textContent = message;
+  loginMsg.className = "msg" + (isError ? " error" : "");
+}
+
+function showLogin() {
+  loginCard.classList.remove("hidden");
+  dashboard.classList.add("hidden");
+}
+
+async function showDashboard(user) {
+  if (!user || user.uid !== DEVELOPER_UID) {
+    await auth.signOut();
+    showLogin();
+    showMessage("هذا الحساب غير مخوّل للوصول إلى لوحة المطوّر.", true);
+    return;
+  }
+
+  loginCard.classList.add("hidden");
+  dashboard.classList.remove("hidden");
+  $("authState").textContent = "تم التحقق من حساب المطوّر";
+  $("dataState").textContent = "جارٍ قراءة مجموعة الإحصائيات…";
+
+  try {
+    const snapshot = await db.collection("developer_stats").limit(50).get();
+    if (snapshot.empty) {
+      $("dataState").textContent = "لا توجد سجلات إحصائية بعد. لم يتم ربط نظام جمع الإحصائيات حتى الآن.";
+      return;
+    }
+    const wrap = document.createElement("div");
+    wrap.className = "empty";
+    const title = document.createElement("strong");
+    title.textContent = "تم العثور على " + snapshot.size + " مستنداً في developer_stats.";
+    const note = document.createElement("p");
+    note.className = "muted";
+    note.textContent = "لم نعرض محتوى المستندات قبل تحديد مخطط الإحصائيات المعتمد.";
+    wrap.append(title, note);
+    $("dataState").replaceWith(wrap);
+    wrap.id = "dataState";
+  } catch (error) {
+    $("dataState").textContent = "تعذرت قراءة الإحصائيات: " + (error.code || error.message || "خطأ غير معروف");
+  }
+}
+
+$("loginForm").addEventListener("submit", async event => {
+  event.preventDefault();
+  const button = $("loginBtn");
+  button.disabled = true;
+  showMessage("جارٍ تسجيل الدخول والتحقق من الصلاحية…");
+  try {
+    const credential = await auth.signInWithEmailAndPassword(
+      $("email").value.trim(),
+      $("password").value
+    );
+    if (!credential.user || credential.user.uid !== DEVELOPER_UID) {
+      await auth.signOut();
+      showMessage("تم رفض الدخول: هذا الحساب ليس حساب المطوّر المعتمد.", true);
+      return;
+    }
+    $("password").value = "";
+    await showDashboard(credential.user);
+  } catch (error) {
+    showMessage("تعذر تسجيل الدخول. تحقق من البريد وكلمة المرور. (" + (error.code || "auth/error") + ")", true);
+  } finally {
+    button.disabled = false;
+  }
+});
+
+$("logoutBtn").addEventListener("click", async () => {
+  await auth.signOut();
+  showLogin();
+  showMessage("تم تسجيل الخروج.");
+});
+
+auth.onAuthStateChanged(async user => {
+  if (user) await showDashboard(user);
+  else showLogin();
+});
+</script>
+</body>
+</html>
