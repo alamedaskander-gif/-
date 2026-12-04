@@ -112,13 +112,13 @@ nav button.on{color:var(--ac);font-weight:800}
 </section>
 
 <section class="tab" id="t-ppl">
-<div class="card"><h2>👥 الشباب</h2>
-<div class="row" id="addRow"><input id="pn" placeholder="اسم الشب"><button id="addP" style="flex:0 0 auto">إضافة</button></div>
+<div class="card"><h2>👥 الاخوة</h2>
+<div class="row" id="addRow"><input id="pn" placeholder="اسم الاخ"><button id="addP" style="flex:0 0 auto">إضافة الأخ</button></div>
 <div id="people" style="margin-top:6px"></div></div>
 <div class="card"><h2>⚙️ إعدادات</h2>
 <div id="meBox" style="margin-bottom:10px"></div>
 <div class="row"><button class="g" id="chgMe">👤 تغيير الهوية</button><button class="g" id="ownBtn">🔐 وضع المالك</button></div>
-<button class="g" id="invBtn" style="width:100%;margin-top:10px">📨 دعوة شب للمجموعة</button>
+<button class="g" id="invBtn" style="width:100%;margin-top:10px">📨 دعوة أخ للمجموعة</button>
 <button class="g" id="myPin" style="width:100%;margin-top:10px">🔑 تغيير رمزي الشخصي</button>
 <label class="l">العملة (للمالك)</label><input id="cur" maxlength="10" list="curs"><datalist id="curs"><option value="ل.س"><option value="$"><option value="€"><option value="₺"><option value="ر.س"><option value="د.إ"><option value="د.أ"><option value="ج.م"><option value="د.ع"><option value="ل.ل"><option value="ر.ق"><option value="د.ك"></datalist>
 <details id="dz" style="margin-top:14px;display:none"><summary style="cursor:pointer;color:var(--mu)">🛡 أدوات المالك</summary><button class="g" id="ownShow" style="width:100%;margin-top:8px">🔎 عرض رمز المالك</button>
@@ -143,14 +143,14 @@ nav button.on{color:var(--ac);font-weight:800}
 <nav><div id="nv"><button data-t="add" class="on"><span>➕</span>مصروف</button><button data-t="set"><span>⚖️</span>الحساب</button><button data-t="log"><span>📋</span>السجل</button><button data-t="ppl"><span>👥</span>الشباب</button></div></nav>
 <div id="upd" style="display:none;position:fixed;top:0;left:0;right:0;z-index:200;background:#0c4f3a;color:#fff;padding:calc(env(safe-area-inset-top,0px) + 10px) 14px 10px;align-items:center;gap:10px;box-shadow:0 4px 16px rgba(0,0,0,.3)"><span style="flex:1;font-weight:700">🔄 يوجد تحديث جديد للتطبيق</span><button id="updGo" style="background:#fff;color:#0c4f3a;padding:8px 14px">تحديث الآن</button><button id="updLater" style="background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.5);padding:8px 12px;font-weight:500">لاحقاً</button></div>
 <div id="toast"></div>
-<div class="ov lockov" id="start" style="display:flex;z-index:120"><div class="lcard"><div class="lbadge">🧾</div><h2 class="ltitle">حساب الشباب</h2>
+<div class="ov lockov" id="start" style="display:flex;z-index:120"><div class="lcard"><div class="lbadge">🧾</div><h2 class="ltitle">حساب الأخوة</h2>
 <div class="lmsg">وزّعوا المصاريف وصفّوا الحساب بدقة. كل مجموعة مشفّرة برمز خاص بها ولا يراها غيرها.</div>
 <button id="stNew" class="big">➕ إنشاء مجموعة جديدة</button>
 <div class="sep"><span>أو</span></div>
 <div class="lmsg" id="stmsg" style="display:none;margin-top:14px"></div>
 <div class="fld" style="margin-top:8px"><span class="fl">🔗 الانضمام لمجموعة موجودة</span><input id="sj" placeholder="الصق الكود أو رابط الدعوة أو رسالة الدعوة كاملة" dir="ltr"></div>
 <button class="g big" id="stJoin" style="margin-top:12px;padding:13px;font-size:16px">الانضمام</button></div></div>
-<div class="ov lockov" id="lock" style="display:flex;z-index:100"><div class="lcard"><div class="lbadge">🔐</div><h2 class="ltitle">حساب الشباب</h2>
+<div class="ov lockov" id="lock" style="display:flex;z-index:100"><div class="lcard"><div class="lbadge">🔐</div><h2 class="ltitle">حساب الأخوة</h2>
 <div class="lmsg" id="lmsg">أدخل <b>رمز الدخول المشترك</b> للمجموعة (يعطيه لك المالك مرة واحدة فقط على كل جهاز). رمزك الشخصي يُطلب بعد ذلك.</div>
 <div class="fld"><span class="fl">🔑 رمز الدخول المشترك</span><input id="lc" type="password" autocomplete="new-password" autocapitalize="off" autocorrect="off" placeholder="اكتب الرمز هنا"></div>
 <div id="lsetup" style="display:none">
