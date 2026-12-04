@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<link rel="manifest" href="manifest.json"><link rel="icon" href="icon.svg" type="image/svg+xml"><meta name="theme-color" content="#17795a"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="حساب الشباب">
-<title>حساب شباب الغرفة</title>
+<link rel="manifest" href="manifest.json"><link rel="icon" href="icon.svg" type="image/svg+xml"><meta name="theme-color" content="#17795a"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="حساب الأخوة">
+<title>حساب الأخوة</title>
 <style>
 :root{--bg:#f4f2ec;--card:#fff;--tx:#18211c;--mu:#6d7872;--ac:#17795a;--ac2:#2fae83;--acx:#fff;--bd:#e6e3da;--red:#c0432f;--grn:#17795a;--sh:0 6px 22px rgba(30,40,35,.07);color-scheme:light}
 :root[data-theme="dark"]{--bg:#0f1512;--card:#18211d;--tx:#eef3f0;--mu:#93a19a;--ac:#34b88a;--ac2:#1f8f69;--acx:#06120d;--bd:#26322c;--red:#f08f7e;--grn:#5fd6a8;--sh:0 6px 22px rgba(0,0,0,.35);color-scheme:dark}
@@ -78,7 +78,7 @@ nav button.on{color:var(--ac);font-weight:800}
 </style>
 </head>
 <body>
-<header class="hero"><div class="hero-in"><div><h1>🧾 <span id="gname">حساب شباب الغرفة</span></h1><p>كل قرش مسجّل، وكل واحد بيعرف حسابه</p></div><button class="tg" id="tg" title="الوضع الليلي">🌙</button></div></header>
+<header class="hero"><div class="hero-in"><div><h1>🧾 <span id="gname">حساب الأخوة</span></h1><p>كل قرش مسجّل، وكل واحد بيعرف حسابه</p></div><button class="tg" id="tg" title="الوضع الليلي">🌙</button></div></header>
 <main>
 <div id="mode" class="note" style="text-align:center;margin:0 0 8px;color:#fff;display:none"></div>
 <div class="stats"><div class="st"><b id="sT">0</b><span>إجمالي المصاريف</span></div><div class="st"><b id="sN">0</b><span>عدد العمليات</span></div><div class="st"><b id="sA">0</b><span>متوسط الفرد</span></div></div>
@@ -140,7 +140,7 @@ nav button.on{color:var(--ac);font-weight:800}
 <p class="note">البيانات مشفّرة برمز الدخول، ولا يقرأها أحد بدونه. كل شب يدخل برمزه الشخصي، ولا أحد يسجّل دفعة بدل غيره.</p></div>
 </section>
 </main>
-<nav><div id="nv"><button data-t="add" class="on"><span>➕</span>مصروف</button><button data-t="set"><span>⚖️</span>الحساب</button><button data-t="log"><span>📋</span>السجل</button><button data-t="ppl"><span>👥</span>الشباب</button></div></nav>
+<nav><div id="nv"><button data-t="add" class="on"><span>➕</span>مصروف</button><button data-t="set"><span>⚖️</span>الحساب</button><button data-t="log"><span>📋</span>السجل</button><button data-t="ppl"><span>👥</span>الأخوة</button></div></nav>
 <div id="upd" style="display:none;position:fixed;top:0;left:0;right:0;z-index:200;background:#0c4f3a;color:#fff;padding:calc(env(safe-area-inset-top,0px) + 10px) 14px 10px;align-items:center;gap:10px;box-shadow:0 4px 16px rgba(0,0,0,.3)"><span style="flex:1;font-weight:700">🔄 يوجد تحديث جديد للتطبيق</span><button id="updGo" style="background:#fff;color:#0c4f3a;padding:8px 14px">تحديث الآن</button><button id="updLater" style="background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.5);padding:8px 12px;font-weight:500">لاحقاً</button></div>
 <div id="toast"></div>
 <div class="ov lockov" id="start" style="display:flex;z-index:120"><div class="lcard"><div class="lbadge">🧾</div><h2 class="ltitle">حساب الأخوة</h2>
@@ -155,7 +155,7 @@ nav button.on{color:var(--ac);font-weight:800}
 <div class="fld"><span class="fl">🔑 رمز الدخول المشترك</span><input id="lc" type="password" autocomplete="new-password" autocapitalize="off" autocorrect="off" placeholder="اكتب الرمز هنا"></div>
 <div id="lsetup" style="display:none">
 <div class="fld"><span class="fl">✅ تأكيد رمز الدخول</span><input id="lc2" type="password" autocomplete="new-password" autocapitalize="off" autocorrect="off" placeholder="أعد كتابة الرمز"></div>
-<div class="fld"><span class="fl">👑 رمز المالك</span><input id="lo" type="password" autocomplete="new-password" autocapitalize="off" autocorrect="off" placeholder="رمز خاص بك أنت فقط"><span class="fh">يُستخدم لتصفير الحساب وإدارة الشباب. احفظه جيداً.</span></div></div>
+<div class="fld"><span class="fl">👑 رمز المالك</span><input id="lo" type="password" autocomplete="new-password" autocapitalize="off" autocorrect="off" placeholder="رمز خاص بك أنت فقط"><span class="fh">يُستخدم لتصفير الحساب وإدارة الأخوة. احفظه جيداً.</span></div></div>
 <button id="lgo" class="big">دخول</button>
 <div class="lrow"><button class="g" id="lback">رجوع</button><button class="g" id="lchk">فحص الاتصال</button></div></div></div>
 <div class="ov lockov" id="who" style="z-index:80"><div id="wbox" class="lcard"></div></div>
