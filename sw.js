@@ -1,4 +1,4 @@
-const C="hisab-v5";
+const C="hisab-v6";
 self.addEventListener("install",e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(["./","./index.html","./manifest.json","./icon.svg"])).catch(()=>{}));});
 self.addEventListener("message",e=>{if(e.data==="SKIP")self.skipWaiting()});
 self.addEventListener("activate",e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==C).map(x=>caches.delete(x)))));self.clients.claim()});
