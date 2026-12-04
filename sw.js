@@ -1,15 +1,16 @@
 
-const C = "hisab-v6";
+const C = "hisab-v7";
 
 self.addEventListener("install", event => {
   event.waitUntil(
     caches.open(C).then(cache =>
-      cache.addAll([
-        "./",
-        "./index.html",
-        "./manifest.webmanifest",
-        "./icon.svg"
-      ])
+     cache.addAll([
+  "./",
+  "./index.html",
+  "./manifest.webmanifest",
+  "./icon-192.png",
+  "./icon-512.png"
+])
     ).catch(error => {
       console.error("Cache installation error:", error);
     })
