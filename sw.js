@@ -1,9 +1,62 @@
-const C="hisab-v5";
-self.addEventListener("install",e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(["./","./index.html","./manifest.json","./icon.svg"])).catch(()=>{}));});
-self.addEventListener("message",e=>{if(e.data==="SKIP")self.skipWaiting()});
-self.addEventListener("activate",e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==C).map(x=>caches.delete(x)))));self.clients.claim()});
-self.addEventListener("fetch",e=>{
-  const r=e.request;
-  if(r.method!=="GET"||new URL(r.url).origin!==location.origin)return;
-  e.respondWith(fetch(r).then(res=>{const c=res.clone();caches.open(C).then(x=>x.put(r,c));return res}).catch(()=>caches.match(r).then(m=>m||caches.match("./index.html"))));
+
+const C = "hisab-v6";
+
+self.addEventListener("install", event => {
+  event.waitUntil(
+    caches.open(C).then(cache =>
+      cache.addAll([
+        "./",
+        "./index.html",
+        "./manifest.webmanifest",
+        "./icon.svg"
+      ])
+    ).catch(error => {
+      console.error("Cache installation error:", error);
+    })
+  );
+});
+
+self.addEventListener("message", event => {
+  if (event.data === "SKIP") {
+    self.skipWaiting();
+  }
+});
+
+self.addEventListener("activate", event => {
+  event.waitUntil(
+    caches.keys().then(keys =>
+      Promise.all(
+        keys
+          .filter(key => key !== C)
+          .map(key => caches.delete(key))
+      )
+    ).then(() => self.clients.claim())
+  );
+});
+
+self.addEventListener("fetch", event => {
+  const request = event.request;
+
+  if (
+    request.method !== "GET" ||
+    new URL(request.url).origin !== location.origin
+  ) {
+    return;
+  }
+
+  event.respondWith(
+    fetch(request).then(response => {
+      const copy = response.clone();
+
+      caches.open(C).then(cache => {
+        cache.put(request, copy);
+      });
+
+      return response;
+    }).catch(() =>
+      caches.match(request).then(cached =>
+        cached || caches.match("./index.html")
+      )
+    )
+  );
 });
