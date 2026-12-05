@@ -133,15 +133,17 @@ nav button.on{color:var(--ac);font-weight:800}
 <button class="g" id="reset" style="width:100%;margin-top:8px;color:var(--red)">تصفير كل المصاريف</button></details>
 <details style="margin-top:10px"><summary style="cursor:pointer;color:var(--mu)">نسيت رمز المالك؟</summary><p class="note">لأن البيانات مشفّرة، لا يستعيد الرمز إلا صاحب حساب Firebase:<br>1) ادخل console.firebase.google.com ← Realtime Database ← Data.<br>2) افتح <b>rooms</b> ← <b dir="ltr" id="rmn"></b> ← اضغط ✕ بجانب <b dir="ltr">own</b> لحذفه.<br>3) ارجع هنا واضغط "وضع المالك" واختر رمزاً جديداً فوراً.</p></details>
 <button class="g" id="updChk" style="width:100%;margin-top:10px">🔄 البحث عن تحديث <small id="verTxt" style="display:inline;color:var(--mu)"></small></button>
+<button class="g" id="statBtn" style="width:100%;margin-top:10px"></button>
+<p class="note" style="margin-top:6px">📊 يرسل التطبيق عدّادات مجهولة فقط (عدد التثبيتات والمجموعات والأعضاء والتحديثات)، دون أي أسماء أو مبالغ أو رموز.</p>
 <button class="g" id="idleBtn" style="width:100%;margin-top:10px"></button>
 <button class="g" id="outBtn" style="width:100%;margin-top:14px">🚪 تسجيل الخروج</button>
 <details style="margin-top:10px"><summary style="cursor:pointer;color:var(--mu)">خيارات متقدمة</summary><button class="g" id="swGrp" style="width:100%;margin-top:8px">🔀 تبديل أو إنشاء مجموعة</button>
 <button class="g" id="lockBtn" style="width:100%;margin-top:8px">🔒 نسيان رمز الدخول المشترك على هذا الجهاز</button></details>
-<p class="note">البيانات مشفّرة برمز الدخول، ولا يقرأها أحد بدونه. كل شب يدخل برمزه الشخصي، ولا أحد يسجّل دفعة بدل غيره.</p></div>
+<p class="note">البيانات مشفّرة برمز الدخول، ولا يقرأها أحد بدونه. كل أخ يدخل برمزه الشخصي، ولا أحد يسجّل دفعة بدل غيره.</p></div>
 </section>
 </main>
 <nav><div id="nv"><button data-t="add" class="on"><span>➕</span>مصروف</button><button data-t="set"><span>⚖️</span>الحساب</button><button data-t="log"><span>📋</span>السجل</button><button data-t="ppl"><span>👥</span>الأخوة</button></div></nav>
-<div id="upd" style="display:none;position:fixed;top:0;left:0;right:0;z-index:200;background:#0c4f3a;color:#fff;padding:calc(env(safe-area-inset-top,0px) + 10px) 14px 10px;align-items:center;gap:10px;box-shadow:0 4px 16px rgba(0,0,0,.3)"><span style="flex:1;font-weight:700">🔄 يوجد تحديث جديد للتطبيق</span><button id="updGo" style="background:#fff;color:#0c4f3a;padding:8px 14px">تحديث الآن</button><button id="updLater" style="background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.5);padding:8px 12px;font-weight:500">لاحقاً</button></div>
+<div id="upd" style="display:none;position:fixed;top:0;left:0;right:0;z-index:200;background:#0c4f3a;color:#fff;padding:calc(env(safe-area-inset-top,0px) + 10px) 14px 10px;align-items:center;gap:10px;box-shadow:0 4px 16px rgba(0,0,0,.3)"><span style="flex:1;font-weight:700;line-height:1.5">🔄 تحديث جديد جاهز<br><small style="font-weight:400;opacity:.85">سيُطبَّق تلقائياً بمجرد أن تنتهي مما تكتبه</small></span><button id="updGo" style="background:#fff;color:#0c4f3a;padding:8px 14px">تحديث الآن</button></div>
 <div id="toast"></div>
 <div class="ov lockov" id="start" style="display:flex;z-index:120"><div class="lcard"><div class="lbadge">🧾</div><h2 class="ltitle">حساب الأخوة</h2>
 <div class="lmsg">وزّعوا المصاريف وصفّوا الحساب بدقة. كل مجموعة مشفّرة برمز خاص بها ولا يراها غيرها.</div>
@@ -159,7 +161,7 @@ nav button.on{color:var(--ac);font-weight:800}
 <button id="lgo" class="big">دخول</button>
 <div class="lrow"><button class="g" id="lback">رجوع</button><button class="g" id="lchk">فحص الاتصال</button></div></div></div>
 <div class="ov lockov" id="who" style="z-index:80"><div id="wbox" class="lcard"></div></div>
-<div class="ov lockov" id="inv" style="z-index:85"><div class="lcard"><div class="lbadge">📨</div><h2 class="ltitle">دعوة شب للمجموعة</h2>
+<div class="ov lockov" id="inv" style="z-index:85"><div class="lcard"><div class="lbadge">📨</div><h2 class="ltitle">دعوة أخ للمجموعة</h2>
 <div class="lmsg">انسخ الكود أو شارك الدعوة. <b>رمز الدخول المشترك</b> أرسله له بشكل منفصل.</div>
 <div class="fld"><span class="fl">🔢 كود المجموعة</span><div class="codebox" id="invCode"></div><button class="g" id="invCopyCode" style="width:100%;margin-top:8px">📋 نسخ الكود</button></div>
 <div class="fld" id="invLinkBox" style="display:none"><span class="fl">🌐 رابط الدعوة</span><div class="codebox" id="invLink" style="font-size:13px"></div><button class="g" id="invCopyLink" style="width:100%;margin-top:8px">📋 نسخ الرابط</button></div>
@@ -210,7 +212,7 @@ function vwhich(v,sl,h){var c=cands(v);return Promise.all(c.map(function(x){retu
 function showSecret(t,items,note){$("svT").textContent=t;$("svB").innerHTML=(note?'<div class="lmsg">'+note+'</div>':'')+items.map(function(it){return '<div class="fld"><span class="fl">'+esc(it.l)+'</span><div class="codebox">'+esc(it.v)+'</div></div>'}).join("");SVT=items.map(function(it){return it.l+": "+it.v}).join("\n");$("sv").style.display="flex";clearTimeout(SVH);SVH=setTimeout(function(){$("sv").style.display="none"},60000)}
 function base(){return C.url.replace(/\/+$/,"")+"/rooms/"+encodeURIComponent(C.room)}
 function ft(u,o,n){o=o||{};n=n===undefined?2:n;return new Promise(function(res,rej){var x=new XMLHttpRequest();x.open(o.method||"GET",u);x.timeout=12000;
-  x.onload=function(){res({ok:x.status>=200&&x.status<300,status:x.status,json:function(){return Promise.resolve(JSON.parse(x.responseText))}})};
+  x.onload=function(){res({ok:x.status>=200&&x.status<300,status:x.status,json:function(){return Promise.resolve(JSON.parse(x.responseText))},text:function(){return Promise.resolve(x.responseText)}})};
   var bad=function(t){if(n>0)setTimeout(function(){ft(u,o,n-1).then(res,rej)},800);else{var e=new Error(t);e.name=t==="timeout"?"AbortError":"NetErr";rej(e)}};
   x.onerror=function(){bad("net")};x.ontimeout=function(){bad("timeout")};x.send(o.body===undefined?null:o.body)})}
 function net(m,p,w){return ft(base()+p+".json",{method:m,body:w===undefined?undefined:JSON.stringify(w)}).then(function(r){if(!r.ok)throw{st:r.status}})}
@@ -272,7 +274,7 @@ function pickP(id){var b=BAD[id]||{n:0,u:0};if(Date.now()<b.u){toast("محاول
     if(p.pin)inp("الرمز الشخصي لـ "+p.name,function(v){vpin(v,p.pin.s,p.pin.h).then(function(ok){if(ok){BAD[id]=null;setMe(id)}else{b.n++;if(b.n>=5){b.u=Date.now()+60000;b.n=0}BAD[id]=b;toast("الرمز الشخصي غير صحيح")}})});
     else newPin(id,p.name)})}
 function newPin(id,nm){inp("أهلاً "+nm+"، اختر رمزك الشخصي (4 خانات أو أكثر)",function(v1){if(v1.length<4){toast("الرمز 4 خانات على الأقل");return}inp("أعد كتابة الرمز للتأكيد",function(v2){if(v1!==v2)toast("الرمزان غير متطابقين، أعد المحاولة");else setPin(id,v1,nm)})})}
-function setPin(id,v,nm){if(v.length<4){toast("الرمز 4 خانات على الأقل");return}var sl=Math.random().toString(36).slice(2);hp(norm(v),sl).then(async function(h){var p=L.people[id]||{name:nm||"?",ts:Date.now()};p.pin={s:sl,h:h};delete p.oc;if(isOwner&&OWNTMP){try{p.oc=await sealOwn(OWNTMP,norm(v))}catch(e){}OWNTMP=""}put("people",id,p);setMe(id);joinByInvite=false})}
+function setPin(id,v,nm){if(v.length<4){toast("الرمز 4 خانات على الأقل");return}var sl=Math.random().toString(36).slice(2);hp(norm(v),sl).then(async function(h){var p=L.people[id]||{name:nm||"?",ts:Date.now()};if(!p.cnt){p.cnt=1;stat("members")}p.pin={s:sl,h:h};delete p.oc;if(isOwner&&OWNTMP){try{p.oc=await sealOwn(OWNTMP,norm(v))}catch(e){}OWNTMP=""}put("people",id,p);setMe(id);joinByInvite=false})}
 function newP(n){if(!n||!(isOwner||L.cfg.open!==false))return;n=n.trim();if(S.people.indexOf(n)>-1){toast("هذا الاسم موجود، اخترْه من القائمة");return}newPin(uid(),n)}
 function newInviteP(n){n=String(n||"").trim();if(!n){toast("اكتب اسمك أولاً");return}if(S.people.indexOf(n)>-1){toast("هذا الاسم موجود بالفعل. اختره من القائمة وأدخل رمزك الشخصي.");return}newPin(uid(),n)}
 $("chgMe").onclick=showWho;
@@ -344,7 +346,7 @@ $("lgo").onclick=async function(){
       else if($("lo").value.length<4)lmsg("رمز المالك 4 أحرف على الأقل");
       else{K=await mkKey(cn);var sl=Math.random().toString(36).slice(2),h=await hp(norm($("lo").value),sl);OWNTMP=norm($("lo").value);
         await net("PUT","/chk",await enc("ok"));await net("PUT","/own",await enc({s:sl,h:h}));OWN={s:sl,h:h};
-        isOwner=true;try{localStorage.setItem(LK("hisab_isowner"),"1")}catch(e){}finish(cn);showSecret("✅ تم إنشاء المجموعة — احفظ رموزك",[{l:"رمز الدخول المشترك",v:cn},{l:"رمز المالك",v:OWNTMP},{l:"كود المجموعة",v:C.room}],"سجّلها في مكان آمن الآن (اضغط نسخ الكل). رمز المالك يمكنك عرضه لاحقاً برمزك الشخصي من أدوات المالك.")}}
+        isOwner=true;try{localStorage.setItem(LK("hisab_isowner"),"1")}catch(e){}stat("groups");finish(cn);showSecret("✅ تم إنشاء المجموعة — احفظ رموزك",[{l:"رمز الدخول المشترك",v:cn},{l:"رمز المالك",v:OWNTMP},{l:"كود المجموعة",v:C.room}],"سجّلها في مكان آمن الآن (اضغط نسخ الكل). رمز المالك يمكنك عرضه لاحقاً برمزك الشخصي من أدوات المالك.")}}
   }catch(e){lmsg(errText(e))}
   $("lgo").disabled=false};
 $("lchk").onclick=function(){lmsg("جاري الفحص...");var t=Date.now();ft(C.url.replace(/\/+$/,"")+"/.json?shallow=true",{},0).then(function(r){lmsg("✅ الاتصال سليم (HTTP "+r.status+" خلال "+(Date.now()-t)+" ms)")},function(e){lmsg("❌ "+errText(e)+" | الإنترنت: "+(navigator.onLine?"متصل":"غير متصل"))})};
@@ -368,70 +370,20 @@ $("stJoin").onclick=function(){var id=roomFrom($("sj").value);if(!id){stmsg("ا�
 $("lback").onclick=leaveRoom;$("swGrp").onclick=function(){ask("الخروج من هذه المجموعة على هذا الجهاز؟ يمكنك العودة إليها بالرابط أو الكود.",leaveRoom)};
 function toastAct(m,l,fn){var t=$("toast");t.textContent=m+" ";var b=document.createElement("button");b.textContent=l;b.style.cssText="margin-right:10px;padding:5px 14px;border-radius:10px;background:#fff;color:#111";b.onclick=function(){t.style.display="none";fn()};t.appendChild(b);t.style.display="block";clearTimeout(t._h);t._h=setTimeout(function(){t.style.display="none"},7000)}
 
-var APPV="9.2",SWREG=null,UPDGO=false,UPDRELOADING=false;
-
-function showUpd(w){
-  if(!w)return;
-
-  $("upd").style.display="flex";
-
-  $("updGo").onclick=function(){
-    if(UPDGO)return;
-    UPDGO=true;
-    $("updGo").disabled=true;
-    $("updGo").textContent="جاري التحديث...";
-    w.postMessage("SKIP");
-  };
-
-  $("updLater").onclick=function(){
-    $("upd").style.display="none";
-  };
-}
-
-function checkForUpdate(manual){
-  if(!SWREG){
-    if(manual)toast("تعذّر الاتصال بخدمة التحديث.");
-    return;
-  }
-
-  if(manual)toast("⏳ جاري البحث عن تحديث...");
-
-  SWREG.update().then(function(){
-
-    if(SWREG.waiting){
-      showUpd(SWREG.waiting);
-      if(manual)toast("✔ يوجد تحديث جديد جاهز.");
-      return;
-    }
-
-    var worker = SWREG.installing;
-
-    if(worker){
-      if(manual)toast("⏳ عُثر على تحديث، جارٍ تجهيزه...");
-
-      function checkState(){
-        if(worker.state === "installed" &&
-           navigator.serviceWorker.controller){
-          showUpd(SWREG.waiting || worker);
-          if(manual)toast("✔ التحديث جاهز. يمكنك تثبيته الآن.");
-        }
-      }
-      worker.addEventListener("statechange",checkState);
-      checkState();
-      return;
-    }
-
-    if(manual){
-      toast("✔ أنت على آخر إصدار ("+APPV+")");
-    }
-
-  }).catch(function(){
-    if(manual)toast("تعذّر فحص التحديث. تحقق من الإنترنت.");
-  });
-}
-$("updChk").onclick=function(){
-  checkForUpdate(true);
-};
+var APPV="9.5",NEWV="",UPT=0;
+function checkUpd(manual){if(!/^https?:/.test(location.protocol)){if(manual===true)toast("أنت على الإصدار "+APPV+". التحديث التلقائي يعمل عند فتح التطبيق من رابط الموقع.");return}
+  ft(location.pathname+"?v="+Date.now(),{},0).then(function(r){if(!r.ok)throw 0;return r.text()}).then(function(t){var m=t.match(/var APPV="([^"]+)"/);
+    if(m&&m[1]!==APPV){NEWV=m[1];tryApply()}else if(manual===true)toast("✔ أنت على آخر إصدار ("+APPV+")")}).catch(function(){if(manual===true)toast("تعذّر البحث عن تحديث. تأكد من الإنترنت.")})}
+function safeNow(){var busy=["ov","ip","sm","sv","inv","ov2"].some(function(i){var e=$(i);return e&&e.style.display==="flex"});return !busy&&!editId&&!$("it").value&&!$("am").value&&!$("nt").value}
+function tryApply(){if(!NEWV)return;if(safeNow()){try{localStorage.setItem("hisab_updated",NEWV)}catch(e){}location.reload()}else{$("upd").style.display="flex";$("updGo").onclick=function(){try{localStorage.setItem("hisab_updated",NEWV)}catch(e){}location.reload()};clearTimeout(UPT);UPT=setTimeout(tryApply,15000)}}
+$("updChk").onclick=function(){checkUpd(true)};
+$("statBtn").onclick=function(){STATON=!STATON;try{localStorage.setItem("hisab_stats",STATON?"1":"0")}catch(e){}render()};
+/* ---- anonymous counters (no names, amounts, codes or group ids) ---- */
+var STATON=true;try{STATON=localStorage.getItem("hisab_stats")!=="0"}catch(e){}
+var FSDOC="projects/hisab-10d98/databases/(default)/documents/developer_stats/totals",FSKEY="AIzaSyA8jin57e4RyU5nAgH27x2jRMB09Hj7EOE";
+function stat(k,cb){if(!STATON)return;try{var x=new XMLHttpRequest();x.open("POST","https://firestore.googleapis.com/v1/"+FSDOC.replace(/\/developer_stats\/totals$/,"")+":commit?key="+FSKEY);x.setRequestHeader("Content-Type","application/json");x.timeout=10000;
+  x.onload=function(){if(cb&&x.status>=200&&x.status<300)cb()};x.send(JSON.stringify({writes:[{transform:{document:FSDOC,fieldTransforms:[{fieldPath:k,increment:{integerValue:"1"}}]}}]}))}catch(e){}}
+function statOnce(flag,k){try{if(localStorage.getItem(flag))return}catch(e){return}stat(k,function(){try{localStorage.setItem(flag,"1")}catch(e){}})}
 function copyTxt(t){var ok=function(){toast("✔ تم النسخ")};
   var fb=function(){var a=document.createElement("textarea");a.value=t;a.style.cssText="position:fixed;top:0;left:0;opacity:0";document.body.appendChild(a);a.focus();a.select();try{document.execCommand("copy")?ok():prompt("انسخ النص:",t)}catch(e){prompt("انسخ النص:",t)}a.remove()};
   if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(t).then(ok,fb);else fb()}
@@ -446,40 +398,10 @@ $("invShare").onclick=function(){var t=invText();if(navigator.share)navigator.sh
 function init(){
   $("verTxt").textContent="(الإصدار "+APPV+")";
   
-if("serviceWorker" in navigator&&/^https?:/.test(location.protocol)){
-  navigator.serviceWorker.register("./sw.js").then(function(reg){
-    SWREG=reg;
-
-    if(reg.waiting&&navigator.serviceWorker.controller){
-      showUpd(reg.waiting);
-    }
-
-    reg.addEventListener("updatefound",function(){
-      var w=reg.installing;
-      if(!w)return;
-
-      w.addEventListener("statechange",function(){
-        if(w.state==="installed"&&navigator.serviceWorker.controller){
-          showUpd(reg.waiting||w);
-        }
-      });
-    });
-
-    setInterval(function(){
-      reg.update().catch(function(){});
-    },1800000);
-
-  }).catch(function(e){
-    console.error("Service Worker registration failed:",e);
-  });
-
-  navigator.serviceWorker.addEventListener("controllerchange",function(){
-    if(UPDGO&&!UPDRELOADING){
-      UPDRELOADING=true;
-      location.reload();
-    }
-  });
-}
+if("serviceWorker" in navigator&&/^https?:/.test(location.protocol)){navigator.serviceWorker.register("sw.js").catch(function(){});
+  setTimeout(checkUpd,3000);setInterval(checkUpd,300000);document.addEventListener("visibilitychange",function(){if(!document.hidden)checkUpd()});window.addEventListener("online",function(){checkUpd()})}
+try{var uv=localStorage.getItem("hisab_updated");if(uv){localStorage.removeItem("hisab_updated");stat("updates");setTimeout(function(){toast("✨ تم تحديث التطبيق تلقائياً إلى الإصدار "+APPV)},1200)}}catch(e){}
+setTimeout(function(){statOnce("hisab_s_dev","devices")},4000);
 if (!window.crypto || !window.crypto.subtle) {   $("start").style.display = "none";   lmsg("هذا المتصفح لا يدعم التشفير. افتح الرابط من Chrome.");   $("lgo").disabled = true;   return; }
   var hid=roomFrom(location.hash),st="";try{st=localStorage.getItem("hisab_room")||""}catch(e){}
   if(hid&&hid!==st){stmsg("⏳ جاري فتح المجموعة...");
@@ -529,6 +451,7 @@ function render(){
   $("wts").innerHTML=uneq?S.people.filter(function(p){return sel[p]}).map(function(p,i){return '<div class="row" style="align-items:center;margin-top:6px"><span>'+esc(p)+'</span><input type="number" min="0" step="0.5" value="'+(WV[p]>0?WV[p]:1)+'" data-wv="'+esc(p)+'"></div>'}).join(""):"";
   $("addE").textContent=editId?"حفظ التعديل":"حفظ المصروف";$("cancelEd").style.display=editId?"block":"none";
   $("idleBtn").textContent="⏱ خروج تلقائي بعد 10 دقائق خمول: "+(idleOn?"مفعّل":"موقوف");
+  $("statBtn").textContent="📊 الإحصائيات المجهولة: "+(STATON?"مفعّلة":"موقوفة");
   $("ownBtn").textContent=isOwner?"🔓 خروج من المالك":"🔐 وضع المالك";
   $("addRow").style.display=isOwner?"flex":"none";$("dz").style.display=isOwner?"block":"none";$("cur").disabled=!isOwner;
   var ks=Object.keys(c.ct),mx=Math.max.apply(null,ks.map(function(k){return c.ct[k]}).concat([1]));
@@ -552,7 +475,7 @@ $("addP").onclick=function(){if(!isOwner)return;var n=$("pn").value.trim();if(!n
 $("pn").onkeydown=function(e){if(e.key==="Enter")$("addP").click()};
 $("people").onclick=function(e){if(!isOwner)return;var b=e.target.closest("button");if(!b)return;
   var rk=b.getAttribute("data-rk");if(rk){var q=L.people[rk];if(!q)return;ask("إعادة تعيين الرمز الشخصي لـ "+q.name+"؟ سيختار رمزاً جديداً عند دخوله.",function(){delete q.pin;put("people",rk,q);toast("✔ تمت إعادة التعيين")});return}
-  var id=b.getAttribute("data-rp"),p=P.filter(function(x){return x.id===id})[0];if(!p)return;if(S.exp.some(function(x){return x.payer===p.name||x.from===p.name||x.to===p.name||(x.parts&&x.parts.indexOf(p.name)>-1)}))ask("هذا الشب موجود بعمليات سابقة، حذفه سيغيّر الحساب. متأكد؟",function(){rm("people",id)});else rm("people",id)};
+  var id=b.getAttribute("data-rp"),p=P.filter(function(x){return x.id===id})[0];if(!p)return;if(S.exp.some(function(x){return x.payer===p.name||x.from===p.name||x.to===p.name||(x.parts&&x.parts.indexOf(p.name)>-1)}))ask("هذا الأخ موجود بعمليات سابقة، حذفه سيغيّر الحساب. متأكد؟",function(){rm("people",id)});else rm("people",id)};
 $("parts").onclick=function(e){var i=e.target.getAttribute("data-p");if(i===null)return;sel[S.people[i]]=!sel[S.people[i]];render()};
 $("all").onclick=function(e){e.preventDefault();S.people.forEach(function(p){sel[p]=true});render()};
 $("none").onclick=function(e){e.preventDefault();S.people.forEach(function(p){sel[p]=false});render()};
