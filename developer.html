@@ -4,6 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0b2e26">
+  <meta name="robots" content="noindex,nofollow">
   <title>لوحة المطوّر | حساب الأخوة</title>
   <style>
     :root{--bg:#f3f5f2;--card:#fff;--ink:#17231e;--muted:#6b7871;--green:#0b5b43;--gold:#c9a55a;--line:#e2e8e3;--red:#b42318}
@@ -72,7 +73,7 @@
           <h2>نظرة عامة</h2>
           <div class="muted">تم التحقق من هوية حساب المطوّر.</div>
         </div>
-        <button id="logoutBtn" class="secondary" type="button">تسجيل الخروج</button>
+        <div><button id="refreshBtn" class="secondary" type="button">🔄 تحديث الأرقام</button> <button id="logoutBtn" class="secondary" type="button">تسجيل الخروج</button></div>
       </div>
       <p class="muted">حالة الاتصال: <strong id="authState">مُصادَق عليه</strong></p>
     </div>
@@ -80,16 +81,16 @@
     <div class="card">
       <h2>مؤشرات الاستخدام</h2>
       <div class="grid">
-        <div class="metric"><b>—</b><span>المستخدمون الفريدون</span></div>
-        <div class="metric"><b>—</b><span>الأجهزة / التثبيتات</span></div>
-        <div class="metric"><b>—</b><span>المجموعات المنشأة</span></div>
-        <div class="metric"><b>—</b><span>التحديثات الناجحة</span></div>
+        <div class="metric"><b id="m_members">—</b><span>الأعضاء المسجّلون</span></div>
+        <div class="metric"><b id="m_devices">—</b><span>الأجهزة / التثبيتات</span></div>
+        <div class="metric"><b id="m_groups">—</b><span>المجموعات المنشأة</span></div>
+        <div class="metric"><b id="m_updates">—</b><span>التحديثات الناجحة</span></div>
       </div>
-      <p class="muted">لن تظهر أرقام حتى يتم تنفيذ نظام جمع الإحصائيات والتحقق من الأحداث.</p>
+      <p class="muted">عدّادات مجهولة يرسلها التطبيق (بدون أسماء أو مبالغ أو رموز). الأرقام تقريبية: الجهاز يُحسب مرة واحدة، والعضو عند أول رمز شخصي له.</p>
     </div>
 
     <div class="card">
-      <h2>بيانات Firestore</h2>
+      <h2>آخر تحديث للبيانات</h2>
       <div id="dataState" class="empty">جارٍ فحص مجموعة developer_stats…</div>
     </div>
 
@@ -150,22 +151,20 @@ async function showDashboard(user) {
   $("authState").textContent = "تم التحقق من حساب المطوّر";
   $("dataState").textContent = "جارٍ قراءة مجموعة الإحصائيات…";
 
+  await loadStats();
+}
+
+async function loadStats() {
+  const set = (id, v) => { $(id).textContent = (v === undefined ? 0 : v).toLocaleString("en-US"); };
+  $("dataState").textContent = "جارٍ قراءة الإحصائيات…";
   try {
-    const snapshot = await db.collection("developer_stats").limit(50).get();
-    if (snapshot.empty) {
-      $("dataState").textContent = "لا توجد سجلات إحصائية بعد. لم يتم ربط نظام جمع الإحصائيات حتى الآن.";
-      return;
-    }
-    const wrap = document.createElement("div");
-    wrap.className = "empty";
-    const title = document.createElement("strong");
-    title.textContent = "تم العثور على " + snapshot.size + " مستنداً في developer_stats.";
-    const note = document.createElement("p");
-    note.className = "muted";
-    note.textContent = "لم نعرض محتوى المستندات قبل تحديد مخطط الإحصائيات المعتمد.";
-    wrap.append(title, note);
-    $("dataState").replaceWith(wrap);
-    wrap.id = "dataState";
+    const snap = await db.collection("developer_stats").doc("totals").get();
+    const t = snap.exists ? snap.data() : {};
+    set("m_members", t.members); set("m_devices", t.devices);
+    set("m_groups", t.groups);   set("m_updates", t.updates);
+    $("dataState").textContent = snap.exists
+      ? "تمت القراءة في " + new Date().toLocaleString("ar")
+      : "لا توجد عدّادات بعد. ستظهر الأرقام عند أول استخدام للتطبيق.";
   } catch (error) {
     $("dataState").textContent = "تعذرت قراءة الإحصائيات: " + (error.code || error.message || "خطأ غير معروف");
   }
@@ -195,6 +194,7 @@ $("loginForm").addEventListener("submit", async event => {
   }
 });
 
+$("refreshBtn").addEventListener("click", () => loadStats());
 $("logoutBtn").addEventListener("click", async () => {
   await auth.signOut();
   showLogin();
