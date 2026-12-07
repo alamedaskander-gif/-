@@ -450,7 +450,7 @@ $("stJoin").onclick=function(){var id=roomFrom($("sj").value);if(!id){stmsg("ا�
 $("lback").onclick=leaveRoom;$("swGrp").onclick=function(){ask("الخروج من هذه المجموعة على هذا الجهاز؟ يمكنك العودة إليها بالرابط أو الكود.",leaveRoom)};
 function toastAct(m,l,fn){var t=$("toast");t.textContent=m+" ";var b=document.createElement("button");b.textContent=l;b.style.cssText="margin-right:10px;padding:5px 14px;border-radius:10px;background:#fff;color:#111";b.onclick=function(){t.style.display="none";fn()};t.appendChild(b);t.style.display="block";clearTimeout(t._h);t._h=setTimeout(function(){t.style.display="none"},7000)}
 
-var APPV="9.8",NEWV="",UPT=0;
+var APPV="9.9",NEWV="",UPT=0;
 function checkUpd(manual){if(!/^https?:/.test(location.protocol)){if(manual===true)toast("أنت على الإصدار "+APPV+". التحديث التلقائي يعمل عند فتح التطبيق من رابط الموقع.");return}
   ft(location.pathname+"?v="+Date.now(),{},0).then(function(r){if(!r.ok)throw 0;return r.text()}).then(function(t){var m=t.match(/var APPV="([^"]+)"/);
     if(m&&m[1]!==APPV){NEWV=m[1];tryApply()}else if(manual===true)toast("✔ أنت على آخر إصدار ("+APPV+")")}).catch(function(){if(manual===true)toast("تعذّر البحث عن تحديث. تأكد من الإنترنت.")})}
