@@ -208,10 +208,7 @@ nav button.on{color:var(--ac);font-weight:800}
 </section>
 </main>
 <nav><div id="nv"><button data-t="add" class="on"><span>➕</span>مصروف</button><button data-t="set"><span>⚖️</span>الحساب</button><button data-t="log"><span>📋</span>السجل</button><button data-t="ppl"><span>👥</span>الأخوة</button></div></nav>
-<div id="upd" style="display:none;position:fixed;top:0;left:0;right:0;z-index:200;background:#0c4f3a;color:#fff;padding:calc(env(safe-area-inset-top,0px) + 10px) 14px 10px;align-items:center;gap:8px;box-shadow:0 4px 16px rgba(0,0,0,.3)">
-<span style="flex:1;font-weight:700;line-height:1.5">🔄 تحديث جديد جاهز<br><small style="font-weight:400;opacity:.85">لن يتم التحديث إلا بعد موافقتك</small></span>
-<button id="updLater" style="background:rgba(255,255,255,.18);color:#fff;padding:8px 12px;border:1px solid rgba(255,255,255,.45)">لاحقاً</button>
-<button id="updGo" style="background:#fff;color:#0c4f3a;padding:8px 14px">تحديث الآن</button></div>
+<div id="upd" style="display:none;position:fixed;top:0;left:0;right:0;z-index:200;background:#0c4f3a;color:#fff;padding:calc(env(safe-area-inset-top,0px) + 10px) 14px 10px;align-items:center;gap:8px;box-shadow:0 4px 16px rgba(0,0,0,.3)"><span style="flex:1;font-weight:700;line-height:1.5">🔄 يتوفر تحديث جديد<br><small id="updV" style="font-weight:400;opacity:.85"></small></span><button id="updGo" style="background:#fff;color:#0c4f3a;padding:8px 14px">تحديث الآن</button><button id="updLater" style="background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.55);padding:8px 12px;font-weight:500">لاحقاً</button></div>
 <div id="intro"><div class="bar" id="iSeg"></div><button id="iSkip" style="display:none">إغلاق ✕</button>
 <div class="sc"><div class="i3 lg3"><div class="lf">🧾</div><div class="lf bk">💸</div></div><span class="coin" style="--x:-120px;--y:-60px;--z:60px">🪙</span><span class="coin" style="--x:125px;--y:40px;--z:80px;animation-delay:-1s">💰</span><span class="coin" style="--x:-95px;--y:85px;--z:-40px;animation-delay:-2s">🪙</span></div>
 <div class="sc"><div class="i3 rcpt"><div class="rf"><i></i><i></i><i></i><i></i><b>٥٠٠٠ ل.س</b></div><div class="rf bk">🧾</div></div><span class="coin" style="--x:-120px;--y:-70px;--z:60px">🪙</span><span class="coin" style="--x:120px;--y:50px;--z:80px;animation-delay:-1s">💰</span><span class="coin" style="--x:-100px;--y:80px;--z:-40px;animation-delay:-2s">🪙</span></div>
@@ -453,78 +450,20 @@ $("stJoin").onclick=function(){var id=roomFrom($("sj").value);if(!id){stmsg("ا�
 $("lback").onclick=leaveRoom;$("swGrp").onclick=function(){ask("الخروج من هذه المجموعة على هذا الجهاز؟ يمكنك العودة إليها بالرابط أو الكود.",leaveRoom)};
 function toastAct(m,l,fn){var t=$("toast");t.textContent=m+" ";var b=document.createElement("button");b.textContent=l;b.style.cssText="margin-right:10px;padding:5px 14px;border-radius:10px;background:#fff;color:#111";b.onclick=function(){t.style.display="none";fn()};t.appendChild(b);t.style.display="block";clearTimeout(t._h);t._h=setTimeout(function(){t.style.display="none"},7000)}
 
-var APPV="10.0",UPDATE_REG=null,UPDATE_VERSION="",UPDATE_APPROVED=false,UPDATE_RELOAD=false;
-function swGetVersion(worker){
-  return new Promise(function(resolve){
-    if(!worker||typeof MessageChannel==="undefined"){resolve("");return}
-    try{
-      var ch=new MessageChannel();
-      ch.port1.onmessage=function(e){resolve(e.data&&e.data.version?String(e.data.version):"");ch.port1.close()};
-      worker.postMessage({type:"GET_VERSION"},[ch.port2]);
-    }catch(e){resolve("")}
-  });
-}
-function showWaitingUpdate(reg){
-  var worker=reg&&reg.waiting;
-  if(!worker)return;
-  swGetVersion(worker).then(function(v){
-    if(!v)return;
-    var deferred="";
-    try{deferred=localStorage.getItem("hisab_update_deferred")||""}catch(e){}
-    if(deferred===v)return;
-    UPDATE_VERSION=v;
-    $("upd").style.display="flex";
-  });
-}
-function watchInstalling(reg,worker){
-  if(!worker)return;
-  worker.addEventListener("statechange",function(){
-    if(worker.state==="installed"&&navigator.serviceWorker.controller)showWaitingUpdate(reg);
-  });
-}
-function checkUpd(manual){
-  if(!UPDATE_REG){if(manual===true)toast("خدمة التحديث غير جاهزة. أعد المحاولة بعد لحظات.");return}
-  if(UPDATE_REG.waiting){showWaitingUpdate(UPDATE_REG);if(manual===true)toast("يوجد تحديث جاهز؛ اختر «تحديث الآن» أو «لاحقاً».");return}
-  UPDATE_REG.update().then(function(){
-    if(UPDATE_REG.waiting)showWaitingUpdate(UPDATE_REG);
-    if(manual===true)toast("بدأ فحص التحديثات. سيظهر إشعار عند جاهزية إصدار جديد.");
-  }).catch(function(){if(manual===true)toast("تعذّر فحص التحديثات. تأكد من الإنترنت.")});
-}
-$("updLater").onclick=function(){
-  if(UPDATE_VERSION){try{localStorage.setItem("hisab_update_deferred",UPDATE_VERSION)}catch(e){}}
-  $("upd").style.display="none";
-  toast("تم تأجيل هذا التحديث. سيظهر الإشعار عند توفر إصدار أحدث.");
-};
-$("updGo").onclick=function(){
-  var worker=UPDATE_REG&&UPDATE_REG.waiting;
-  if(!worker){$("upd").style.display="none";toast("التحديث لم يعد جاهزاً. أعد البحث عن تحديث.");return}
-  UPDATE_APPROVED=true;
-  $("updGo").disabled=true;
-  $("updGo").textContent="جارٍ التحديث...";
-  try{worker.postMessage({type:"SKIP_WAITING"})}
-  catch(e){UPDATE_APPROVED=false;$("updGo").disabled=false;$("updGo").textContent="تحديث الآن";toast("تعذّر بدء التحديث. أعد المحاولة.");}
-};
-if("serviceWorker" in navigator){
-  navigator.serviceWorker.addEventListener("controllerchange",function(){
-    if(!UPDATE_APPROVED||UPDATE_RELOAD)return;
-    UPDATE_RELOAD=true;
-    try{localStorage.setItem("hisab_updated",UPDATE_VERSION||"approved")}catch(e){}
-    location.reload();
-  });
-}
-function setupServiceWorker(){
-  if(!("serviceWorker" in navigator)||!/^https?:/.test(location.protocol))return;
-  navigator.serviceWorker.register("./sw.js").then(function(reg){
-    UPDATE_REG=reg;
-    if(reg.waiting)showWaitingUpdate(reg);
-    if(reg.installing)watchInstalling(reg,reg.installing);
-    reg.addEventListener("updatefound",function(){watchInstalling(reg,reg.installing)});
-    reg.update().then(function(){if(reg.waiting)showWaitingUpdate(reg)}).catch(function(){});
-    setInterval(function(){checkUpd(false)},300000);
-    document.addEventListener("visibilitychange",function(){if(!document.hidden)checkUpd(false)});
-    window.addEventListener("online",function(){checkUpd(false)});
-  }).catch(function(){});
-}
+var APPV="10.0",NEWV="",UPT=0;
+function checkUpd(manual){if(!/^https?:/.test(location.protocol)){if(manual===true)toast("أنت على الإصدار "+APPV+". إشعار التحديث يعمل عند فتح التطبيق من رابط الموقع.");return}
+  ft(location.pathname+"?v="+Date.now(),{},0).then(function(r){if(!r.ok)throw 0;return r.text()}).then(function(t){var m=t.match(/var APPV="([^"]+)"/);
+    if(m&&m[1]!==APPV){NEWV=m[1];showUpd(manual===true)}else if(manual===true)toast("✔ أنت على آخر إصدار ("+APPV+")")}).catch(function(){if(manual===true)toast("تعذّر البحث عن تحديث. تأكد من الإنترنت.")})}
+function showUpd(force){var lt="";try{lt=sessionStorage.getItem("hisab_later")||""}catch(e){}if(!force&&lt===NEWV)return;$("updV").textContent="الإصدار "+NEWV+" جاهز للتنزيل — لن يُطبَّق إلا بعد موافقتك";$("updGo").disabled=false;$("updGo").textContent="تحديث الآن";$("upd").style.display="flex"}
+function doReload(){try{localStorage.setItem("hisab_updated",NEWV)}catch(e){}location.reload()}
+function updNow(){var sw=navigator.serviceWorker&&navigator.serviceWorker.controller;if(!sw){doReload();return}
+  var done=false,fin=function(ok){if(done)return;done=true;if(ok)doReload();else{$("updGo").disabled=false;$("updGo").textContent="تحديث الآن";toast("تعذّر تنزيل التحديث. تأكد من الإنترنت وأعد المحاولة.")}};
+  $("updGo").disabled=true;$("updGo").textContent="جاري التنزيل...";
+  navigator.serviceWorker.addEventListener("message",function h(e){if(e.data==="UPDATED"){navigator.serviceWorker.removeEventListener("message",h);fin(true)}});
+  sw.postMessage("UPDATE");setTimeout(function(){fin(false)},15000)}
+function dirtyNow(){return !!(editId||$("it").value||$("am").value||$("nt").value)}
+$("updGo").onclick=function(){if(dirtyNow())ask("لديك بيانات لم تُحفظ بعد وستضيع عند التحديث. هل تريد المتابعة؟",updNow);else updNow()};
+$("updLater").onclick=function(){try{sessionStorage.setItem("hisab_later",NEWV)}catch(e){}$("upd").style.display="none";toast("حسناً، سنذكّرك عند فتح التطبيق مرة أخرى")};
 $("updChk").onclick=function(){checkUpd(true)};
 $("phBtn").onclick=function(){if(!me()){showWho();return}$("phFile").click()};
 $("phFile").onchange=function(e){var f=e.target.files[0];e.target.value="";if(!f)return;if(!/^image\//.test(f.type)){toast("اختر صورة من فضلك");return}
@@ -590,8 +529,9 @@ function init(){
 try{if(!localStorage.getItem("hisab_intro"))introShow()}catch(e){}
   $("verTxt").textContent="(الإصدار "+APPV+")";
   
-setupServiceWorker();
-try{var uv=localStorage.getItem("hisab_updated");if(uv){localStorage.removeItem("hisab_updated");stat("updates");setTimeout(function(){toast("✨ تم تفعيل التحديث بموافقتك إلى الإصدار "+APPV)},1200)}}catch(e){}
+if("serviceWorker" in navigator&&/^https?:/.test(location.protocol)){navigator.serviceWorker.register("sw.js").catch(function(){});
+  setTimeout(checkUpd,3000);setInterval(checkUpd,300000);document.addEventListener("visibilitychange",function(){if(!document.hidden)checkUpd()});window.addEventListener("online",function(){checkUpd()})}
+try{var uv=localStorage.getItem("hisab_updated");if(uv){localStorage.removeItem("hisab_updated");stat("updates");setTimeout(function(){toast("✨ تم تحديث التطبيق إلى الإصدار "+APPV)},1200)}}catch(e){}
 setTimeout(function(){statOnce("hisab_s_dev","devices");stFlush()},4000);setInterval(stFlush,300000);window.addEventListener("online",stFlush);
 if (!window.crypto || !window.crypto.subtle) {   $("start").style.display = "none";   lmsg("هذا المتصفح لا يدعم التشفير. افتح الرابط من Chrome.");   $("lgo").disabled = true;   return; }
   var hid=roomFrom(location.hash),st="";try{st=localStorage.getItem("hisab_room")||""}catch(e){}
