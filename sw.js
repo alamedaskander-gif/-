@@ -1,6 +1,6 @@
 
-const CACHE_NAME = "hisab-v9.5";
-const OLD_CACHE_NAMES = ["hisab-v9.4", "hisab-v9.3", "hisab-v9.2" ,"hisab-v9.1" ,"hisab-v9", "hisab-v8", "hisab-v7"];
+const CACHE_NAME = "hisab-v9.8";
+const OLD_CACHE_NAMES = ["hisab-v9.7", "hisab-v9.6", "hisab-v9.5", "hisab-v9.4", "hisab-v9.3", "hisab-v9.2" ,"hisab-v9.1" ,"hisab-v9", "hisab-v8", "hisab-v7"];
 
 const APP_SHELL = [
   "./index.html",
