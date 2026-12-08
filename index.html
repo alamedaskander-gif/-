@@ -452,7 +452,7 @@ $("stJoin").onclick=function(){var id=roomFrom($("sj").value);if(!id){stmsg("ا�
 $("lback").onclick=leaveRoom;$("swGrp").onclick=function(){ask("الخروج من هذه المجموعة على هذا الجهاز؟ يمكنك العودة إليها بالرابط أو الكود.",leaveRoom)};
 function toastAct(m,l,fn){var t=$("toast");t.textContent=m+" ";var b=document.createElement("button");b.textContent=l;b.style.cssText="margin-right:10px;padding:5px 14px;border-radius:10px;background:#fff;color:#111";b.onclick=function(){t.style.display="none";fn()};t.appendChild(b);t.style.display="block";clearTimeout(t._h);t._h=setTimeout(function(){t.style.display="none"},7000)}
 
-var APPV="9.1.0",NEWV="",UPT=0;
+var APPV="9.0.1",NEWV="",UPT=0;
 var LASTCHK="",SWREG=null;
 function hsh(t){var h=2166136261,i;for(i=0;i<t.length;i++){h^=t.charCodeAt(i);h=Math.imul(h,16777619)}return (h>>>0).toString(36)+"."+t.length}
 function updDiag(x){var e=$("updInfo");if(!e)return;var c=navigator.serviceWorker&&navigator.serviceWorker.controller;e.textContent="الإصدار "+APPV+" • العمل بدون إنترنت: "+(c?"مفعّل":(/^https?:/.test(location.protocol)?"يُفعَّل بعد إعادة الفتح":"غير متاح من ملف"))+(LASTCHK?" • آخر فحص "+LASTCHK:"")+(x?" • "+x:"")}
