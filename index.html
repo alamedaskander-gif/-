@@ -518,7 +518,7 @@ $("stJoin").onclick=function(){var id=roomFrom($("sj").value);if(!id){stmsg("ا�
 $("lback").onclick=leaveRoom;$("swGrp").onclick=function(){ask("الخروج من هذه المجموعة على هذا الجهاز؟ يمكنك العودة إليها بالرابط أو الكود.",leaveRoom)};
 function toastAct(m,l,fn){var t=$("toast");t.textContent=m+" ";var b=document.createElement("button");b.textContent=l;b.style.cssText="margin-right:10px;padding:5px 14px;border-radius:10px;background:#fff;color:#111";b.onclick=function(){t.style.display="none";fn()};t.appendChild(b);t.style.display="block";clearTimeout(t._h);t._h=setTimeout(function(){t.style.display="none"},7000)}
 
-var APPV="9.0.8",UPDATE_REG=null,UPDATE_VERSION="",UPDATE_APPROVED=false,UPDATE_RELOAD=false;
+var APPV="10.2",UPDATE_REG=null,UPDATE_VERSION="",UPDATE_APPROVED=false,UPDATE_RELOAD=false;
 function swGetVersion(worker){
   return new Promise(function(resolve){
     if(!worker||typeof MessageChannel==="undefined"){resolve("");return}
@@ -661,16 +661,11 @@ function applyCeremonyIdentity(){
   if(!active)return;
   document.body.classList.add("ceremony");
   var ribbon=$("ceremonyRibbon");if(ribbon)ribbon.style.display="block";
+  try{localStorage.setItem("hisab_intro","1")}catch(e){}
   var welcome=$("ceremonyWelcome"),enter=$("ceremonyEnter");
-  // إظهار واجهة الترحيب عند كل فتح خلال فترة المناسبة، ثم متابعة التطبيق بالزر.
-  if(welcome){
-    welcome.classList.add("show");
-    document.body.style.overflow="hidden";
-  }
-  if(enter)enter.onclick=function(){
-    if(welcome)welcome.classList.remove("show");
-    document.body.style.overflow="";
-  };
+  // الهوية مدمجة خلف الواجهة؛ لا نعرض شاشة ترحيب منفصلة.
+  if(welcome)welcome.classList.remove("show");
+  if(enter)enter.onclick=null;
   if(!document.querySelector(".ceremony-watermark")){
     var wm=document.createElement("div");wm.className="ceremony-watermark";wm.setAttribute("aria-hidden","true");
     var source=document.querySelector("#ceremonyRibbon img");
