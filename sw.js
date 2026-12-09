@@ -1,20 +1,112 @@
-const C="hisab-shell";
-const SHELL=["./","./index.html","./manifest.webmanifest","./icon.svg"];
-/* أول تثبيت فقط يحفظ نسخة التطبيق. التحديثات اللاحقة لا تُنزَّل إلا بعد أن يضغط المستخدم "تحديث الآن". */
-const clean=r=>r&&r.redirected?new Response(r.body,{status:r.status,statusText:r.statusText,headers:r.headers}):r;
-async function fetchShell(){
-  const c=await caches.open(C);
-  await Promise.all(SHELL.map(async u=>{try{const r=await fetch(u,{cache:"no-store"});if(r.ok)await c.put(u,clean(r))}catch(e){}}));
+
+const C = "hisab-shell";
+const SW_VERSION = "10.2";
+const SHELL = ["./", "./index.html", "./manifest.webmanifest", "./icon.svg"];
+
+const clean = r => r && r.redirected
+  ? new Response(r.body, { status: r.status, statusText: r.statusText, headers: r.headers })
+  : r;
+
+async function fetchShell() {
+  const stagingName = C + "-staging";
+  await caches.delete(stagingName);
+  const staging = await caches.open(stagingName);
+
+  try {
+    for (const url of SHELL) {
+      const response = await fetch(url, { cache: "no-store" });
+      if (!response.ok) throw new Error("Failed to fetch " + url + ": " + response.status);
+      await staging.put(url, clean(response));
+    }
+
+    const active = await caches.open(C);
+    for (const request of await active.keys()) await active.delete(request);
+    for (const request of await staging.keys()) {
+      const response = await staging.match(request);
+      if (response) await active.put(request, response);
+    }
+    await caches.delete(stagingName);
+    return true;
+  } catch (error) {
+    await caches.delete(stagingName);
+    throw error;
+  }
 }
-self.addEventListener("install",e=>{e.waitUntil(caches.open(C).then(c=>c.keys().then(k=>k.length?null:fetchShell())).catch(()=>{}));self.skipWaiting()});
-self.addEventListener("activate",e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==C).map(x=>caches.delete(x)))));self.clients.claim()});
-self.addEventListener("message",e=>{
-  if(e.data!=="UPDATE")return;
-  e.waitUntil(fetchShell().then(async()=>{(await self.clients.matchAll()).forEach(x=>x.postMessage("UPDATED"))}).catch(()=>{}));
+
+self.addEventListener("install", event => {
+  event.waitUntil((async () => {
+    const cache = await caches.open(C);
+    const existing = await cache.keys();
+    if (existing.length === 0) {
+      try {
+        await fetchShell();
+      } catch (error) {
+        console.error("Initial app cache failed:", error);
+      }
+    }
+  })());
 });
-self.addEventListener("fetch",e=>{
-  const r=e.request,u=new URL(r.url);
-  if(r.method!=="GET"||u.origin!==location.origin||u.search)return;
-  const shell=r.mode==="navigate"||SHELL.some(x=>new URL(x,location.href).href===u.href);
-  e.respondWith(caches.match(r).then(m=>m?clean(m):fetch(r).then(res=>{if(res.ok&&shell){const c=clean(res.clone());caches.open(C).then(x=>x.put(r,c))}return res}).catch(()=>caches.match("./index.html").then(clean))));
+
+self.addEventListener("activate", event => {
+  event.waitUntil((async () => {
+    const names = await caches.keys();
+    await Promise.all(names
+      .filter(name => name.startsWith("hisab-") && name !== C)
+      .map(name => caches.delete(name)));
+    await self.clients.claim();
+  })());
+});
+
+self.addEventListener("message", event => {
+  const data = event.data;
+
+  if (data && data.type === "GET_VERSION") {
+    const port = event.ports && event.ports[0];
+    if (port) port.postMessage({ version: SW_VERSION });
+    return;
+  }
+
+  if (data && data.type === "SKIP_WAITING") {
+    event.waitUntil((async () => {
+      try {
+        await fetchShell();
+        await self.skipWaiting();
+      } catch (error) {
+        console.error("Approved update failed:", error);
+        const clients = await self.clients.matchAll();
+        for (const client of clients) client.postMessage("UPDATE_FAILED");
+      }
+    })());
+  }
+});
+
+self.addEventListener("fetch", event => {
+  const request = event.request;
+  const url = new URL(request.url);
+
+  if (request.method !== "GET" || url.origin !== self.location.origin || url.search) return;
+
+  const isShell = request.mode === "navigate" || SHELL.some(path =>
+    new URL(path, self.location.href).href === url.href
+  );
+
+  event.respondWith((async () => {
+    const cached = await caches.match(request);
+    if (cached) return clean(cached);
+
+    try {
+      const response = await fetch(request);
+      if (response.ok && isShell) {
+        const cache = await caches.open(C);
+        await cache.put(request, clean(response.clone()));
+      }
+      return response;
+    } catch (error) {
+      if (request.mode === "navigate") {
+        const fallback = await caches.match("./index.html");
+        if (fallback) return clean(fallback);
+      }
+      throw error;
+    }
+  })());
 });
