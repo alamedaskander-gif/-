@@ -518,7 +518,7 @@ $("stJoin").onclick=function(){var id=roomFrom($("sj").value);if(!id){stmsg("ا�
 $("lback").onclick=leaveRoom;$("swGrp").onclick=function(){ask("الخروج من هذه المجموعة على هذا الجهاز؟ يمكنك العودة إليها بالرابط أو الكود.",leaveRoom)};
 function toastAct(m,l,fn){var t=$("toast");t.textContent=m+" ";var b=document.createElement("button");b.textContent=l;b.style.cssText="margin-right:10px;padding:5px 14px;border-radius:10px;background:#fff;color:#111";b.onclick=function(){t.style.display="none";fn()};t.appendChild(b);t.style.display="block";clearTimeout(t._h);t._h=setTimeout(function(){t.style.display="none"},7000)}
 
-var APPV="10.2",UPDATE_REG=null,UPDATE_VERSION="",UPDATE_APPROVED=false,UPDATE_RELOAD=false;
+var APPV="9.0.7",UPDATE_REG=null,UPDATE_VERSION="",UPDATE_APPROVED=false,UPDATE_RELOAD=false;
 function swGetVersion(worker){
   return new Promise(function(resolve){
     if(!worker||typeof MessageChannel==="undefined"){resolve("");return}
