@@ -133,6 +133,18 @@ nav button.on{color:var(--ac);font-weight:800}
 .dev3 .rf .ph{width:78px;height:78px;border-radius:50%;background:linear-gradient(135deg,#17795a,#34b88a);color:#fff;display:flex;align-items:center;justify-content:center;font-size:36px;font-weight:800;box-shadow:0 8px 20px rgba(23,121,90,.45)}
 .dev3 .rf b{margin:0;font-size:16px;color:#17231e}.dev3 .rf small{font-size:12px;color:#6d7872}
 @media(prefers-reduced-motion:reduce){#intro .sc *{animation:none!important}}
+
+/* Release notes shown once after an approved update */
+#releaseNotes{z-index:450}
+#releaseNotes .lcard{max-width:440px}
+#releaseNotes .rn-head{text-align:center;margin-bottom:12px}
+#releaseNotes .rn-mark{width:64px;height:64px;margin:0 auto 10px;border-radius:20px;background:linear-gradient(135deg,#17795a,#34b88a);display:flex;align-items:center;justify-content:center;color:#fff;font-size:30px;box-shadow:0 10px 24px rgba(23,121,90,.25)}
+#releaseNotes .rn-list{margin:12px 0;padding:0;list-style:none}
+#releaseNotes .rn-list li{display:flex;gap:9px;align-items:flex-start;padding:9px 0;border-bottom:1px solid var(--bd);font-size:14px;line-height:1.8}
+#releaseNotes .rn-list li:last-child{border-bottom:0}
+#releaseNotes .rn-check{color:var(--ac);font-weight:900;flex:0 0 auto}
+#releaseNotes .rn-credit{margin-top:14px;padding:13px;border:1px solid var(--bd);border-radius:14px;text-align:center;background:var(--bg);line-height:1.9}
+#releaseNotes .rn-credit b{display:block;color:var(--ac);font-size:17px}
 </style>
 </head>
 <body>
@@ -211,6 +223,7 @@ nav button.on{color:var(--ac);font-weight:800}
 </main>
 <nav><div id="nv"><button data-t="add" class="on"><span>➕</span>مصروف</button><button data-t="set"><span>⚖️</span>الحساب</button><button data-t="log"><span>📋</span>السجل</button><button data-t="ppl"><span>👥</span>الأخوة</button></div></nav>
 <div id="upd" style="display:none;position:fixed;top:0;left:0;right:0;z-index:200;background:#0c4f3a;color:#fff;padding:calc(env(safe-area-inset-top,0px) + 10px) 14px 10px;align-items:center;gap:8px;box-shadow:0 4px 16px rgba(0,0,0,.3)"><span style="flex:1;font-weight:700;line-height:1.5">🔄 يتوفر تحديث جديد<br><small id="updV" style="font-weight:400;opacity:.85"></small></span><button id="updGo" style="background:#fff;color:#0c4f3a;padding:8px 14px">تحديث الآن</button><button id="updLater" style="background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.55);padding:8px 12px;font-weight:500">لاحقاً</button></div>
+<div class="ov lockov" id="releaseNotes" style="display:none"><div class="lcard"><div class="rn-head"><div class="rn-mark">✨</div><h2 class="ltitle">ما الجديد في حساب الأخوة؟</h2><div class="note">تم تحديث التطبيق بنجاح • الإصدار <b id="rnVersion">9.0.3</b></div></div><ul class="rn-list"><li><span class="rn-check">✓</span><span>إضافة لوحة تعرض سجل التحديثات والميزات الجديدة بعد تثبيت الإصدار.</span></li><li><span class="rn-check">✓</span><span>إظهار رقم الإصدار وتفاصيل ما أُضيف، لتكون التغييرات واضحة للمستخدم.</span></li><li><span class="rn-check">✓</span><span>عرض اللوحة مرة واحدة بعد التحديث، دون التأثير على المصاريف أو بيانات المجموعة.</span></li></ul><div class="rn-credit">تطوير وبرمجة<br><b>المهندس حسن الزوري (العميد)</b></div><button id="rnClose" class="big">متابعة إلى التطبيق</button></div></div>
 <div id="intro"><div class="bar" id="iSeg"></div><button id="iSkip" style="display:none">إغلاق ✕</button>
 <div class="sc"><div class="i3 lg3"><div class="lf">🧾</div><div class="lf bk">💸</div></div><span class="coin" style="--x:-120px;--y:-60px;--z:60px">🪙</span><span class="coin" style="--x:125px;--y:40px;--z:80px;animation-delay:-1s">💰</span><span class="coin" style="--x:-95px;--y:85px;--z:-40px;animation-delay:-2s">🪙</span></div>
 <div class="sc"><div class="i3 rcpt"><div class="rf"><i></i><i></i><i></i><i></i><b>٥٠٠٠ ل.س</b></div><div class="rf bk">🧾</div></div><span class="coin" style="--x:-120px;--y:-70px;--z:60px">🪙</span><span class="coin" style="--x:120px;--y:50px;--z:80px;animation-delay:-1s">💰</span><span class="coin" style="--x:-100px;--y:80px;--z:-40px;animation-delay:-2s">🪙</span></div>
@@ -452,7 +465,7 @@ $("stJoin").onclick=function(){var id=roomFrom($("sj").value);if(!id){stmsg("ا�
 $("lback").onclick=leaveRoom;$("swGrp").onclick=function(){ask("الخروج من هذه المجموعة على هذا الجهاز؟ يمكنك العودة إليها بالرابط أو الكود.",leaveRoom)};
 function toastAct(m,l,fn){var t=$("toast");t.textContent=m+" ";var b=document.createElement("button");b.textContent=l;b.style.cssText="margin-right:10px;padding:5px 14px;border-radius:10px;background:#fff;color:#111";b.onclick=function(){t.style.display="none";fn()};t.appendChild(b);t.style.display="block";clearTimeout(t._h);t._h=setTimeout(function(){t.style.display="none"},7000)}
 
-var APPV="9.0.2",NEWV="",UPT=0;
+var APPV="9.0.3",NEWV="",UPT=0;
 var LASTCHK="",SWREG=null;
 function hsh(t){var h=2166136261,i;for(i=0;i<t.length;i++){h^=t.charCodeAt(i);h=Math.imul(h,16777619)}return (h>>>0).toString(36)+"."+t.length}
 function updDiag(x){var e=$("updInfo");if(!e)return;var c=navigator.serviceWorker&&navigator.serviceWorker.controller;e.textContent="الإصدار "+APPV+" • العمل بدون إنترنت: "+(c?"مفعّل":(/^https?:/.test(location.protocol)?"يُفعَّل بعد إعادة الفتح":"غير متاح من ملف"))+(LASTCHK?" • آخر فحص "+LASTCHK:"")+(x?" • "+x:"")}
@@ -488,6 +501,7 @@ $("phFile").onchange=function(e){var f=e.target.files[0];e.target.value="";if(!f
     var q=L.people[meId];if(!q)return;q.ph=c.toDataURL("image/jpeg",.72);put("people",meId,q);toast("✔ تم تحديث صورتك")};im.onerror=function(){toast("تعذّر قراءة الصورة")};im.src=r.result};r.onerror=function(){toast("تعذّر قراءة الصورة")};r.readAsDataURL(f)};
 $("phDel").onclick=function(){var q=L.people[meId];if(!q)return;ask("حذف صورتك؟",function(){delete q.ph;put("people",meId,q);toast("تم حذف الصورة")})};
 $("aboutBtn").onclick=function(){$("abVer").textContent="الإصدار "+APPV;$("ab").style.display="flex"};
+$("rnClose").onclick=function(){$("releaseNotes").style.display="none"};
 $("abX").onclick=function(){$("ab").style.display="none"};
 $("abShare").onclick=function(){var u=/^https?:/.test(location.href)?location.href.split("#")[0]:"",t="📱 حساب الأخوة — تطبيق مجاني لتقسيم المصاريف المشتركة بدقة وعدل، مشفّر ويعمل بدون إنترنت."+(u?"\n"+u:"");if(navigator.share)navigator.share({text:t}).catch(function(){});else copyTxt(t)};
 $("introBtn").onclick=function(){introShow(true)};
@@ -548,7 +562,7 @@ try{if(!localStorage.getItem("hisab_intro"))introShow()}catch(e){}
   
 if("serviceWorker" in navigator&&/^https?:/.test(location.protocol)){navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(function(r){SWREG=r}).catch(function(){});
   setTimeout(checkUpd,3000);setTimeout(updDiag,500);setInterval(checkUpd,300000);document.addEventListener("visibilitychange",function(){if(!document.hidden)checkUpd()});window.addEventListener("online",function(){checkUpd()})}
-try{var uv=localStorage.getItem("hisab_updated");if(uv){localStorage.removeItem("hisab_updated");stat("updates");setTimeout(function(){toast("✨ تم تحديث التطبيق إلى الإصدار "+APPV)},1200)}}catch(e){}
+try{var uv=localStorage.getItem("hisab_updated");if(uv){localStorage.removeItem("hisab_updated");stat("updates");$("rnVersion").textContent=APPV;setTimeout(function(){$("releaseNotes").style.display="flex"},900)}}catch(e){}
 setTimeout(function(){statOnce("hisab_s_dev","devices");stFlush()},4000);setInterval(stFlush,300000);window.addEventListener("online",stFlush);
 if (!window.crypto || !window.crypto.subtle) {   $("start").style.display = "none";   lmsg("هذا المتصفح لا يدعم التشفير. افتح الرابط من Chrome.");   $("lgo").disabled = true;   return; }
   var hid=roomFrom(location.hash),st="";try{st=localStorage.getItem("hisab_room")||""}catch(e){}
