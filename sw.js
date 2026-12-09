@@ -1,6 +1,6 @@
 
 const C = "hisab-shell";
-const SW_VERSION = "10.2";
+const SW_VERSION = "9.0.7";
 const SHELL = ["./", "./index.html", "./manifest.webmanifest", "./icon.svg"];
 
 const clean = r => r && r.redirected
