@@ -166,31 +166,6 @@ body.ceremony button:not(.tg){box-shadow:0 3px 9px rgba(7,67,49,.12)}
 @keyframes eagleFloat{0%,100%{transform:translateY(0) rotateY(-4deg)}50%{transform:translateY(-7px) rotateY(4deg)}}
 @media(prefers-reduced-motion:reduce){body.ceremony .hero:before,#ceremonyWelcome *,.ceremony-ribbon img{animation:none!important}}
 
-
-/* خلفية احتفالية متحركة — العلامة المائية خلف محتوى التطبيق */
-body.ceremony{background:radial-gradient(ellipse at 50% 12%,rgba(24,111,82,.08),transparent 48%),var(--bg,#f4f2ec)!important;}
-.ceremony-watermark{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;isolation:isolate;}
-.ceremony-watermark:before{content:"";position:absolute;inset:-25%;background:radial-gradient(ellipse at 50% 45%,rgba(20,112,81,.10),transparent 48%),radial-gradient(ellipse at 12% 80%,rgba(195,158,83,.08),transparent 36%);animation:ceremonyAura 16s ease-in-out infinite alternate;}
-.ceremony-watermark .cw-mark-eagle{position:absolute;width:min(78vw,620px);height:min(78vw,620px);max-height:76vh;object-fit:contain;left:50%;top:52%;transform:translate(-50%,-50%);opacity:.095;filter:drop-shadow(0 16px 18px rgba(8,65,48,.20)) sepia(.22) saturate(.85);animation:watermarkEagle 15s ease-in-out infinite;}
-.ceremony-watermark .cw-ghost{position:absolute;color:#b79a5b;opacity:.10;font-weight:900;white-space:nowrap;text-shadow:0 1px 0 rgba(255,255,255,.5);}
-.ceremony-watermark .cw-ghost.one{top:18%;right:-5%;font-size:clamp(22px,5vw,54px);transform:rotate(-12deg);animation:ghostDrift 19s ease-in-out infinite;}
-.ceremony-watermark .cw-ghost.two{bottom:19%;left:-8%;font-size:clamp(18px,4vw,42px);transform:rotate(10deg);animation:ghostDrift 23s ease-in-out infinite reverse;}
-.ceremony-watermark .cw-stars{position:absolute;top:13%;left:50%;transform:translateX(-50%);font-size:clamp(24px,4vw,42px);letter-spacing:.42em;color:#b99750;opacity:.15;text-shadow:0 3px 8px rgba(157,122,53,.22);animation:starsBreath 6s ease-in-out infinite;}
-body.ceremony header.hero,body.ceremony main,body.ceremony .ceremony-ribbon{position:relative;z-index:1;}
-body.ceremony main .card,body.ceremony main .st,body.ceremony main .stats{backdrop-filter:blur(1.5px);}
-body.ceremony .ceremony-ribbon{margin-top:8px;}
-body.ceremony .ceremony-ribbon>div{background:linear-gradient(110deg,rgba(7,56,45,.94),rgba(12,96,73,.94),rgba(7,56,45,.94));}
-body.ceremony .ceremony-ribbon img{animation:eagleFloat 5.5s ease-in-out infinite,ceremonyGoldPulse 7s ease-in-out infinite;}
-body.ceremony .hero h1,body.ceremony .hero p{animation:ceremonyTextGlow 8s ease-in-out infinite;}
-@keyframes watermarkEagle{0%,100%{translate:-50% -50%;rotate:-2deg;scale:.96}50%{translate:-50% calc(-50% - 13px);rotate:2deg;scale:1.02}}
-@keyframes ceremonyAura{from{transform:rotate(-4deg) scale(.96);opacity:.55}to{transform:rotate(5deg) scale(1.06);opacity:1}}
-@keyframes ghostDrift{0%,100%{translate:0 0;opacity:.07}50%{translate:18px -13px;opacity:.15}}
-@keyframes starsBreath{0%,100%{opacity:.10;filter:drop-shadow(0 0 0 transparent)}50%{opacity:.22;filter:drop-shadow(0 0 10px rgba(196,158,77,.35))}}
-@keyframes ceremonyGoldPulse{0%,100%{filter:drop-shadow(0 3px 4px rgba(0,0,0,.55)) drop-shadow(0 0 5px rgba(232,198,119,.18))}50%{filter:drop-shadow(0 3px 4px rgba(0,0,0,.55)) drop-shadow(0 0 13px rgba(232,198,119,.52))}}
-@keyframes ceremonyTextGlow{0%,100%{text-shadow:0 2px 0 #755b2b,0 5px 16px rgba(0,0,0,.35)}50%{text-shadow:0 2px 0 #755b2b,0 5px 19px rgba(209,174,99,.38)}}
-@media(prefers-reduced-motion:reduce){.ceremony-watermark *,body.ceremony .hero h1,body.ceremony .hero p{animation:none!important}}
-@media(max-width:520px){.ceremony-watermark .cw-mark-eagle{width:94vw;opacity:.075}.ceremony-watermark .cw-ghost.one{top:23%}.ceremony-watermark .cw-ghost.two{bottom:16%}}
-
 </style>
 </head>
 <body>
@@ -518,7 +493,7 @@ $("stJoin").onclick=function(){var id=roomFrom($("sj").value);if(!id){stmsg("ا�
 $("lback").onclick=leaveRoom;$("swGrp").onclick=function(){ask("الخروج من هذه المجموعة على هذا الجهاز؟ يمكنك العودة إليها بالرابط أو الكود.",leaveRoom)};
 function toastAct(m,l,fn){var t=$("toast");t.textContent=m+" ";var b=document.createElement("button");b.textContent=l;b.style.cssText="margin-right:10px;padding:5px 14px;border-radius:10px;background:#fff;color:#111";b.onclick=function(){t.style.display="none";fn()};t.appendChild(b);t.style.display="block";clearTimeout(t._h);t._h=setTimeout(function(){t.style.display="none"},7000)}
 
-var APPV="10.2",UPDATE_REG=null,UPDATE_VERSION="",UPDATE_APPROVED=false,UPDATE_RELOAD=false;
+var APPV="9.0.8",UPDATE_REG=null,UPDATE_VERSION="",UPDATE_APPROVED=false,UPDATE_RELOAD=false;
 function swGetVersion(worker){
   return new Promise(function(resolve){
     if(!worker||typeof MessageChannel==="undefined"){resolve("");return}
@@ -663,18 +638,8 @@ function applyCeremonyIdentity(){
   var ribbon=$("ceremonyRibbon");if(ribbon)ribbon.style.display="block";
   try{localStorage.setItem("hisab_intro","1")}catch(e){}
   var welcome=$("ceremonyWelcome"),enter=$("ceremonyEnter");
-  // الهوية مدمجة خلف الواجهة؛ لا نعرض شاشة ترحيب منفصلة.
-  if(welcome)welcome.classList.remove("show");
-  if(enter)enter.onclick=null;
-  if(!document.querySelector(".ceremony-watermark")){
-    var wm=document.createElement("div");wm.className="ceremony-watermark";wm.setAttribute("aria-hidden","true");
-    var source=document.querySelector("#ceremonyRibbon img");
-    if(source){var eagle=document.createElement("img");eagle.className="cw-mark-eagle";eagle.alt="";eagle.src=source.src;wm.appendChild(eagle)}
-    var stars=document.createElement("div");stars.className="cw-stars";stars.textContent="★ ★ ★";wm.appendChild(stars);
-    var g1=document.createElement("div");g1.className="cw-ghost one";g1.textContent="ذكرى التحرير";wm.appendChild(g1);
-    var g2=document.createElement("div");g2.className="cw-ghost two";g2.textContent="رمز الحرية وبداية البناء";wm.appendChild(g2);
-    document.body.insertBefore(wm,document.body.firstChild);
-  }
+  if(welcome)welcome.classList.add("show");
+  if(enter)enter.onclick=function(){if(welcome)welcome.classList.remove("show")};
 }
 function init(){
 applyCeremonyIdentity();
